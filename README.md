@@ -12,11 +12,11 @@ Skills de marca do **eLab USP** para agentes de IA. Com elas, qualquer membro po
 ### Claude Code
 
 ```
-/plugin marketplace add <org>/elab-identidade
+/plugin marketplace add ArthurDouradoDev/elab_identidade
 /plugin install elab-identidade@elab-usp
 ```
 
-Troque `<org>` pela organização do GitHub onde o repositório estiver. Para testar sem publicar, aponte para a pasta local: `/plugin marketplace add C:/caminho/para/elab-identidade`.
+Para testar sem publicar, aponte para a pasta local: `/plugin marketplace add C:/caminho/para/elab-identidade`.
 
 ### claude.ai (app e web)
 
