@@ -1,0 +1,37 @@
+/* eLab USP: tema Tailwind CSS v4. Fonte: guia de marca, seção 12.2 */
+@import "tailwindcss";
+@theme {
+  --color-ink: #141313;
+  --color-ink-2: #1D1C1C;
+  --color-ink-3: #2A2929;
+  --color-ink-deep: #0F0E0E;
+  --color-volt: #C6FF34;
+  --color-volt-hover: #D4FF66;
+  --color-volt-press: #B3EB1F;
+  --color-violet: #8C52FF;
+  --color-violet-ui: #7A3FF0;
+  --color-violet-hover: #6C2FE6;
+  --color-violet-press: #5F24D4;
+  --color-paper: #F1F1F1;
+  --color-muted: #9A9898;
+  --color-line: rgb(241 241 241 / 0.12);
+  --color-positive: #34D399;
+  --color-info: #38BDF8;
+  --color-warning: #F59E0B;
+  --color-critical: #EC4899;
+
+  --font-display: "Heading Now", "Archivo", system-ui, sans-serif;
+  --font-caps: "Bebas Neue", "Archivo Narrow", Impact, sans-serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+
+  --breakpoint-sm: 620px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1240px;
+  --breakpoint-xl: 1440px;
+
+  --ease-brand: cubic-bezier(.2,.8,.2,1);
+}

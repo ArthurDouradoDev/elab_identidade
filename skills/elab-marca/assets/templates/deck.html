@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Título do deck · eLab USP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bebas+Neue&family=Montserrat:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
+<!--
+  Template de deck HTML do eLab USP (guia, seção 15). Canvas 1920×1080, escalado para a janela.
+  Navegação: ← → espaço Home End · URL com #n · Ctrl+P imprime 1 slide por página.
+  Cada <section class="slide"> usa um layout do catálogo 15.4 (L1–L15). Exemplos abaixo: L1, L2, L12, L4, L15.
+-->
+<style>
+:root{
+  --elab-ink:#141313; --elab-volt:#C6FF34; --elab-violet:#8C52FF; --elab-paper:#F1F1F1;
+  --elab-ink-2:#1D1C1C; --elab-ink-3:#2A2929; --elab-ink-deep:#0F0E0E; --elab-muted:#9A9898;
+  --elab-violet-ui:#7A3FF0;
+  --font-display:"Heading Now","Archivo",system-ui,sans-serif;
+  --font-caps:"Bebas Neue","Archivo Narrow",Impact,sans-serif;
+  --font-text:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html,body{margin:0;height:100%;background:var(--elab-ink-deep);overflow:hidden;font-family:var(--font-text)}
+.deck{position:fixed;inset:0;display:grid;place-items:center}
+.slide{position:absolute;width:1920px;height:1080px;transform-origin:center;background:var(--elab-ink);color:var(--elab-paper);
+       overflow:hidden;padding:80px 96px;box-sizing:border-box;display:none}
+.slide.is-active{display:block}
+.slide--volt{background:var(--elab-volt);color:var(--elab-ink)}
+.slide--violet{background:var(--elab-violet)}
+.slide__mark{position:absolute;left:64px;bottom:64px;width:88px;height:88px}
+.slide__num{position:absolute;right:96px;bottom:88px;font-size:22px;color:var(--elab-muted)}
+.inner{position:relative;z-index:1;height:100%}
+
+.eyebrow{display:flex;align-items:center;gap:16px;font:500 40px/1.3 var(--font-text)}
+.eyebrow svg{width:48px;height:48px;flex:none}
+.manifesto{font:900 240px/.85 var(--font-display);font-stretch:80%;letter-spacing:-.02em;margin:0}
+.statement{font:800 100px/1 var(--font-display);font-stretch:85%;letter-spacing:-.015em;margin:0;max-width:1500px}
+.title{font:900 110px/.95 var(--font-display);font-stretch:80%;margin:0}
+.body{font:400 40px/1.3 var(--font-text);max-width:1300px;margin:0}
+.caption{font:400 22px/1.4 var(--font-text);color:var(--elab-muted)}
+
+/* L1 capa */
+.cover{display:grid;place-items:center;height:100%}
+.lockup{display:flex;align-items:center;gap:36px}
+.lockup svg{width:240px;height:240px}
+.lockup .wm{font:800 210px/.8 var(--font-text);letter-spacing:-.04em;position:relative}
+.lockup .wm em{position:absolute;left:.06em;top:100%;margin-top:.2em;font-style:normal;font-weight:400;font-size:.27em;letter-spacing:.02em;color:var(--elab-volt)}
+.cover__type{position:absolute;left:0;bottom:0;font:700 48px/1 var(--font-text);color:var(--elab-violet)}
+.cover__title{position:absolute;right:0;bottom:0;font:800 64px/1 var(--font-display);font-stretch:85%}
+
+/* L12 KPIs */
+.kpis{display:flex;gap:32px;margin-top:80px}
+.kpi{flex:1;border-radius:48px;padding:48px;background:var(--elab-volt);color:var(--elab-ink)}
+.kpi__n{font:900 220px/.85 var(--font-display);font-stretch:75%}
+.kpi__l{margin-top:16px;font:700 30px/1.2 var(--font-text);text-transform:uppercase;letter-spacing:.04em}
+.blob{position:absolute;border-radius:50%;pointer-events:none;background:var(--elab-violet)}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;height:auto}
+  .deck{position:static;display:block}
+  .slide{display:block;position:relative;transform:none!important;page-break-after:always}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="elab-bulb" viewBox="0 0 690 690">
+      <g fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+        <polygon points="216,127 347,80 478,126 524,265 414,496 276,496 166,265"/>
+        <path d="M216 127 L524 265 M166 265 H524 M216 127 L276 496 M166 265 L414 496"/>
+        <path d="M271 540 H416 M271 576 H416 M271 611 H416"/>
+      </g>
+    </symbol>
+    <symbol id="elab-star" viewBox="0 0 100 100">
+      <path fill="currentColor" d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/>
+    </symbol>
+    <!-- selos por fundo (tabela 5.3) -->
+    <symbol id="selo-volt" viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#elab-bulb" color="#141313"/></symbol>
+    <symbol id="selo-tinta" viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#141313"/><use href="#elab-bulb" color="#C6FF34"/></symbol>
+  </defs>
+</svg>
+
+<div class="deck">
+  <!-- L1 · Capa -->
+  <section class="slide is-active" aria-label="Slide 1: Capa">
+    <div class="inner">
+      <div class="cover">
+        <div class="lockup" role="img" aria-label="eLab USP">
+          <svg aria-hidden="true"><use href="#selo-volt"/></svg>
+          <span class="wm" aria-hidden="true">eLab<em>USP</em></span>
+        </div>
+      </div>
+      <div class="cover__type">Manual do eLaber</div>
+      <div class="cover__title">Edição 2026.2</div>
+    </div>
+  </section>
+
+  <!-- L2 · Manifesto (Violeta) -->
+  <section class="slide slide--violet" aria-label="Slide 2: Propósito">
+    <div class="inner">
+      <h2 class="manifesto">Propósito</h2>
+      <div class="eyebrow" style="margin-top:56px"><svg aria-hidden="true" style="color:var(--elab-volt)"><use href="#elab-star"/></svg>Por que existimos?</div>
+      <p class="statement" style="margin-top:32px;color:var(--elab-volt)">Transformar a sociedade brasileira em mais empreendedora.</p>
+    </div>
+    <svg class="slide__mark" role="img" aria-label="eLab USP"><use href="#selo-volt"/></svg>
+  </section>
+
+  <!-- L12 · KPIs -->
+  <section class="slide" aria-label="Slide 3: Quem somos">
+    <div class="blob" style="width:900px;height:900px;right:-380px;top:-420px" aria-hidden="true"></div>
+    <div class="inner">
+      <div class="eyebrow" style="color:var(--elab-volt)"><svg aria-hidden="true"><use href="#elab-star"/></svg>Quem somos?</div>
+      <h2 class="title" style="margin-top:24px">Uma década formando <span style="color:var(--elab-volt)">Builders</span></h2>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi__n">+10</div><div class="kpi__l">anos de atuação</div></div>
+        <div class="kpi"><div class="kpi__n">+17</div><div class="kpi__l">startups desenvolvidas</div></div>
+        <div class="kpi"><div class="kpi__n">+30</div><div class="kpi__l">cursos da USP</div></div>
+      </div>
+    </div>
+    <svg class="slide__mark" role="img" aria-label="eLab USP"><use href="#selo-volt"/></svg>
+    <div class="slide__num">3</div>
+  </section>
+
+  <!-- L4 · Statement Volt -->
+  <section class="slide slide--volt" aria-label="Slide 4: Tese">
+    <div class="inner" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="eyebrow"><svg aria-hidden="true"><use href="#elab-star"/></svg>O que a gente faz?</div>
+      <p class="statement" style="margin-top:40px;font-weight:900">Criando organizações capazes de construir novos caminhos.</p>
+    </div>
+    <svg class="slide__mark" role="img" aria-label="eLab USP"><use href="#selo-tinta"/></svg>
+    <div class="slide__num" style="color:var(--elab-ink)">4</div>
+  </section>
+
+  <!-- L15 · Encerramento -->
+  <section class="slide" aria-label="Slide 5: Encerramento">
+    <div class="inner" style="display:grid;place-items:center;text-align:center">
+      <div>
+        <div class="lockup" role="img" aria-label="eLab USP" style="justify-content:center">
+          <svg aria-hidden="true" style="width:180px;height:180px"><use href="#selo-volt"/></svg>
+          <span class="wm" aria-hidden="true" style="font-size:160px">eLab<em>USP</em></span>
+        </div>
+        <p class="body" style="margin:120px auto 0">O laboratório de ideias da USP</p>
+        <p class="caption" style="margin-top:16px;font-size:28px">@elab_usp · portalelab.com.br</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];let i=0;
+  const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);slides.forEach(el=>el.style.transform=`scale(${s})`)};
+  const go=n=>{slides[i].classList.remove('is-active');i=Math.max(0,Math.min(slides.length-1,n));slides[i].classList.add('is-active');history.replaceState(null,'',`#${i+1}`)};
+  addEventListener('resize',fit);fit();
+  addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1)});
+  const h=parseInt(location.hash.slice(1));if(h)go(h-1);
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* eLab USP: design tokens (CSS custom properties). Fonte: guia de marca, seção 12.1 */
+:root{
+  /* core */
+  --elab-ink:#141313; --elab-volt:#C6FF34; --elab-violet:#8C52FF; --elab-paper:#F1F1F1;
+  /* interface */
+  --elab-ink-2:#1D1C1C; --elab-ink-3:#2A2929; --elab-ink-deep:#0F0E0E;
+  --elab-line:rgba(241,241,241,.12); --elab-muted:#9A9898;
+  --elab-volt-hover:#D4FF66; --elab-volt-press:#B3EB1F;
+  --elab-violet-ui:#7A3FF0; --elab-violet-hover:#6C2FE6; --elab-violet-press:#5F24D4;
+  --elab-halftone-shadow:#252736;
+  /* semantic */
+  --elab-positive:#34D399; --elab-info:#38BDF8; --elab-warning:#F59E0B; --elab-critical:#EC4899;
+  /* type */
+  --font-display:"Heading Now","Archivo",system-ui,sans-serif;
+  --font-caps:"Bebas Neue","Archivo Narrow",Impact,sans-serif;
+  --font-text:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* shape */
+  --radius-sm:12px; --radius-md:20px; --radius-lg:28px; --radius-pill:999px;
+  /* motion */
+  --ease-out:cubic-bezier(.2,.8,.2,1); --dur-fast:150ms; --dur-base:250ms; --dur-slow:500ms;
+  /* layout */
+  --container:1240px; --nav-h:62px;
+}
+html{color-scheme:dark;background:var(--elab-ink);color:var(--elab-paper);font-family:var(--font-text)}
+::selection{background:var(--elab-volt);color:var(--elab-ink)}

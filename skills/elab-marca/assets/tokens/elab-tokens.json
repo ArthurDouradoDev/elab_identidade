@@ -1,0 +1,28 @@
+{
+  "color": {
+    "ink":    { "$type": "color", "$value": "#141313" },
+    "ink-2":  { "$type": "color", "$value": "#1D1C1C" },
+    "ink-3":  { "$type": "color", "$value": "#2A2929" },
+    "ink-deep": { "$type": "color", "$value": "#0F0E0E" },
+    "volt":   { "$type": "color", "$value": "#C6FF34" },
+    "violet": { "$type": "color", "$value": "#8C52FF" },
+    "violet-ui": { "$type": "color", "$value": "#7A3FF0" },
+    "paper":  { "$type": "color", "$value": "#F1F1F1" },
+    "muted":  { "$type": "color", "$value": "#9A9898" },
+    "positive": { "$type": "color", "$value": "#34D399" },
+    "info":     { "$type": "color", "$value": "#38BDF8" },
+    "warning":  { "$type": "color", "$value": "#F59E0B" },
+    "critical": { "$type": "color", "$value": "#EC4899" }
+  },
+  "font": {
+    "display": { "$type": "fontFamily", "$value": ["Heading Now", "Archivo", "sans-serif"] },
+    "caps":    { "$type": "fontFamily", "$value": ["Bebas Neue", "Archivo Narrow", "sans-serif"] },
+    "text":    { "$type": "fontFamily", "$value": ["Montserrat", "sans-serif"] }
+  },
+  "radius": {
+    "sm": { "$type": "dimension", "$value": "12px" },
+    "md": { "$type": "dimension", "$value": "20px" },
+    "lg": { "$type": "dimension", "$value": "28px" },
+    "pill": { "$type": "dimension", "$value": "999px" }
+  }
+}

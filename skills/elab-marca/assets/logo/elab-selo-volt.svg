@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="eLab USP">
+  <title>eLab USP</title>
+  <circle cx="160" cy="160" r="153" fill="#C6FF34"/>
+  <g fill="none" stroke="#141313" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="100,59 161,37 221.5,58.5 243,123 192,230 128,230 77,123"/>
+    <path d="M100,59 L243,123 M77,123 L243,123 M100,59 L128,230 M77,123 L192,230"/>
+    <path d="M125.5,250.5 H193 M125.5,267 H193 M125.5,283.5 H193"/>
+  </g>
+</svg>

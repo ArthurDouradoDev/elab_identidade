@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eLab USP · Brand Book & Diagnóstico de Marca 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bebas+Neue&family=Montserrat:ital,wght@0,300..900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141313;
+  --ink-2:#1d1c1c;
+  --ink-3:#2a2929;
+  --volt:#C6FF34;
+  --violet:#8C52FF;
+  --seal:#6A1FAC;
+  --paper:#F1F1F1;
+  --navy:#252736;
+  --muted:#9a9898;
+  --line:rgba(241,241,241,.12);
+  --display:"Heading Now","Archivo",system-ui,sans-serif;
+  --caps:"Bebas Neue","Archivo Narrow",Impact,sans-serif;
+  --text:"Montserrat",system-ui,sans-serif;
+  --r:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--ink);color:var(--paper);font-family:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.display{font-family:var(--display);font-weight:900;font-stretch:80%;letter-spacing:-.02em;line-height:.92}
+.caps{font-family:var(--caps);font-weight:400;letter-spacing:.01em;line-height:.9;text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--volt)}
+.eyebrow svg{width:20px;height:20px;flex:none}
+.v{color:var(--violet)} .g{color:var(--volt)} .m{color:var(--muted)}
+.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:62ch;color:#dcdcdc}
+small,.small{font-size:13px;color:var(--muted)}
+
+/* NAV */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(20,19,19,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:22px;height:62px}
+nav.top .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;white-space:nowrap}
+nav.top .brand svg{width:30px;height:30px}
+nav.top ul{display:flex;gap:4px;list-style:none;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav.top ul::-webkit-scrollbar{display:none}
+nav.top li a{display:block;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:600;text-decoration:none;color:#cfcfcf;white-space:nowrap}
+nav.top li a:hover{background:var(--ink-3);color:var(--volt)}
+
+/* SECTIONS */
+section{padding:120px 0;position:relative;overflow:hidden}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end;margin-bottom:56px}
+.sec-num{font-family:var(--caps);font-size:clamp(90px,12vw,170px);line-height:.75;color:transparent;-webkit-text-stroke:2px var(--violet)}
+.sec-head h2{font-size:clamp(48px,7vw,104px)}
+.sec-head p{margin-top:16px}
+.on-volt{background:var(--volt);color:var(--ink)}
+.on-volt .lead{color:#232323}
+.on-volt .eyebrow{color:var(--ink)}
+.on-volt .sec-num{-webkit-text-stroke-color:var(--ink)}
+.on-violet{background:var(--violet);color:var(--paper)}
+.on-violet .sec-num{-webkit-text-stroke-color:var(--volt)}
+.on-violet .lead{color:#f4efff}
+
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}.sec-head{grid-template-columns:1fr}.wrap{padding:0 20px}section{padding:84px 0}}
+.card{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.card h3{font-family:var(--display);font-weight:800;font-stretch:85%;font-size:26px;line-height:1.05;margin-bottom:10px}
+.card h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;font-weight:700}
+.card p,.card li{font-size:15px;color:#d6d6d6}
+.card ul{padding-left:18px;display:grid;gap:6px}
+.on-volt .card{background:rgba(20,19,19,.06);border-color:rgba(20,19,19,.15)}
+.on-volt .card p,.on-volt .card li{color:#1f1f1f}
+.on-volt .card h4{color:#3b4a12}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.04em}
+.pill.ok{background:var(--volt);color:var(--ink)} .pill.warn{background:#F59E0B;color:var(--ink)} .pill.bad{background:#EC4899;color:var(--ink)} .pill.vi{background:var(--violet);color:#fff}
+
+/* HERO */
+.hero{min-height:calc(100vh - 62px);display:flex;align-items:center;padding:80px 0 100px;position:relative;overflow:hidden}
+.hero .blob1{position:absolute;right:-18vw;top:-20vw;width:62vw;height:62vw;border-radius:50%;background:var(--violet)}
+.hero .blob2{position:absolute;right:-10vw;bottom:-16vw;width:32vw;height:32vw;border-radius:50%;background:var(--volt)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(64px,13vw,200px)}
+.hero h1 span{display:block}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.hero .meta .pill{background:var(--ink);color:var(--paper);border:1px solid var(--line);padding:8px 16px;font-size:13px}
+.hero-mark{width:clamp(90px,12vw,150px);margin-bottom:28px}
+
+/* SCORE */
+.score{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.score:last-child{border-bottom:0}
+.score b{font-weight:700;font-size:16px}
+.score .n{font-family:var(--caps);font-size:40px;line-height:1}
+.score .bar{grid-column:1/-1;height:8px;border-radius:99px;background:var(--ink-3);overflow:hidden}
+.score .bar i{display:block;height:100%;border-radius:99px}
+.score p{grid-column:1/-1;font-size:14px;color:#bdbdbd}
+
+/* ERAS */
+.era{border-radius:var(--r);padding:30px;min-height:100%;position:relative;overflow:hidden}
+.era.old{background:linear-gradient(160deg,#5b1a9a,#2b0b4d);}
+.era.new{background:var(--ink-2);border:1px solid var(--line)}
+.era .swatches{display:flex;gap:8px;margin:14px 0 18px}
+.era .swatches i{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.15)}
+.era h3{font-family:var(--caps);font-size:44px;line-height:.9;margin-bottom:6px}
+
+/* STAT */
+.stat{border-radius:var(--r);padding:26px;background:var(--volt);color:var(--ink)}
+.stat .n{font-family:var(--display);font-weight:900;font-stretch:75%;font-size:clamp(56px,6vw,84px);line-height:.85}
+.stat .l{font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em;margin-top:8px}
+.stat.vi{background:var(--violet);color:var(--paper)}
+.stat.ink{background:var(--ink-2);color:var(--paper);border:1px solid var(--line)}
+
+/* PLATFORM */
+.statement{font-family:var(--display);font-weight:800;font-stretch:85%;font-size:clamp(30px,3.6vw,52px);line-height:1.02;letter-spacing:-.015em}
+.pillar{border-radius:var(--r);padding:30px;background:var(--ink);color:var(--paper);min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+.pillar .caps{font-size:clamp(42px,4.6vw,64px);color:var(--volt)}
+.values .card{position:relative;padding-top:70px}
+.values .card svg{position:absolute;top:24px;left:26px;width:34px;height:34px}
+
+/* VOICE */
+.tone{display:grid;grid-template-columns:140px 1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.tone>div{padding:16px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.tone .h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tone .k{font-weight:800}
+@media(max-width:700px){.tone{grid-template-columns:1fr}.tone .h{display:none}}
+.quote,.card .quote{color:inherit;font-family:var(--caps);font-size:clamp(34px,3.6vw,54px);line-height:.95}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.dodont{grid-template-columns:1fr}}
+.dodont .card.do{border-color:var(--volt)} .dodont .card.dont{border-color:#EC4899}
+.ex{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.ex:last-child{border:0}
+.ex b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--ink)}
+
+/* LOGO */
+.logo-stage{border-radius:var(--r);display:grid;place-items:center;padding:56px 24px;min-height:300px;position:relative}
+.logo-stage .tag{position:absolute;left:18px;top:16px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.lockup{display:flex;align-items:center;gap:.28em;font-size:clamp(56px,7vw,96px)}
+.lockup svg{width:1.05em;height:1.05em}
+.lockup .wm{font-family:"Montserrat",sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.8;position:relative}
+.lockup .wm em{position:absolute;left:.06em;top:100%;font-style:normal;font-weight:400;font-size:.27em;letter-spacing:.02em;margin-top:.2em}
+.clearspace{position:relative;padding:44px;border:1.5px dashed var(--violet);border-radius:14px}
+.clearspace::before{content:"x";position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--violet);font-weight:700}
+.donts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.donts{grid-template-columns:repeat(2,1fr)}}
+.dont-tile{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;padding:22px 16px 16px;text-align:center;position:relative}
+.dont-tile .stage{height:110px;display:grid;place-items:center;margin-bottom:12px}
+.dont-tile::after{content:"✕";position:absolute;top:10px;right:14px;color:#EC4899;font-weight:900}
+.dont-tile p{font-size:13px;color:#cfcfcf}
+
+/* COLORS */
+.swatch{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--ink-2)}
+.swatch .chip{height:170px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.swatch .chip .caps{font-size:42px}
+.swatch .info{padding:18px 20px;font-size:13px;display:grid;gap:4px}
+.swatch .info code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--paper)}
+.swatch .info .role{color:#cfcfcf;margin-top:6px;font-size:14px}
+.copy{cursor:pointer;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0}
+.copy:hover code{color:var(--volt)}
+.ratio{display:flex;height:84px;border-radius:20px;overflow:hidden;margin:26px 0 8px}
+.ratio div{display:flex;align-items:flex-end;padding:10px 14px;font-weight:800;font-size:14px}
+.contrast{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.contrast{grid-template-columns:repeat(2,1fr)}}
+.ct{border-radius:18px;padding:18px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)}
+.ct .big{font-family:var(--display);font-weight:900;font-stretch:80%;font-size:34px;line-height:1}
+.ct .r{font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.data-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.data-row span{display:inline-flex;align-items:center;gap:8px;font-size:13px;background:var(--ink-2);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px}
+.data-row span i{width:22px;height:22px;border-radius:50%}
+
+/* TYPE */
+.specimen{border-radius:var(--r);padding:34px;background:var(--ink-2);border:1px solid var(--line);display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;margin-bottom:20px}
+@media(max-width:800px){.specimen{grid-template-columns:1fr}}
+.specimen .Aa{font-size:clamp(110px,14vw,190px);line-height:.8}
+.specimen dl{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:14px}
+.specimen dt{color:var(--muted);font-weight:600}
+.scale>div{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.scale small{font-family:ui-monospace,Consolas,monospace}
+@media(max-width:700px){.scale>div{grid-template-columns:1fr}}
+
+/* GRAPHICS */
+.gfx{border-radius:var(--r);min-height:250px;position:relative;overflow:hidden;padding:22px;display:flex;flex-direction:column;justify-content:flex-end}
+.gfx .lbl{position:relative;z-index:2;font-weight:800;font-size:15px}
+.gfx .lbl small{display:block;font-weight:500;color:inherit;opacity:.8;margin-top:2px}
+.halftone{background-color:var(--volt);background-image:radial-gradient(circle at center,var(--ink) 0 38%,transparent 40%);background-size:9px 9px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 45%,#000 30%,transparent 72%);mask-image:radial-gradient(ellipse 70% 80% at 50% 45%,#000 30%,transparent 72%)}
+
+/* POSTS */
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:840px;margin:0 auto}
+@media(max-width:700px){.feed{grid-template-columns:repeat(2,1fr)}}
+.post{aspect-ratio:4/5;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:8%;}
+.post .caps{font-size:clamp(26px,3.4vw,44px)}
+.post .badge{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:26px}
+.post .tri{position:absolute;width:0;height:0}
+.phone{max-width:880px;margin:0 auto;background:#0b0b0b;border:1px solid var(--line);border-radius:30px;padding:26px 20px}
+.phone .prof{display:flex;gap:22px;align-items:center;padding:0 12px 20px}
+.phone .prof svg{width:84px;height:84px;flex:none}
+.phone .hl{display:flex;gap:18px;padding:0 12px 22px;flex-wrap:wrap}
+.phone .hl div{display:grid;justify-items:center;gap:6px;font-size:11px;font-weight:600}
+.phone .hl i{width:58px;height:58px;border-radius:50%;border:2px solid #333;display:grid;place-items:center}
+.phone .hl i svg{width:24px;height:24px}
+
+/* ARCH */
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.sub{border-radius:20px;padding:20px;border:1px solid var(--line);background:var(--ink-2)}
+.sub .caps{font-size:clamp(26px,2.3vw,32px);overflow-wrap:anywhere}
+.sub p{font-size:13px;color:#cfcfcf;margin-top:6px}
+.sub .tagrow{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+
+/* PLAN */
+.plan{counter-reset:p;display:grid;gap:14px}
+.plan .step{display:grid;grid-template-columns:70px 1fr auto;gap:20px;align-items:start;background:var(--ink-2);border:1px solid var(--line);border-radius:22px;padding:22px 26px}
+.plan .step::before{counter-increment:p;content:counter(p,decimal-leading-zero);font-family:var(--caps);font-size:52px;line-height:.8;color:var(--volt)}
+.plan h3{font-size:19px;font-weight:800;margin-bottom:4px}
+.plan p{font-size:14px;color:#cfcfcf}
+@media(max-width:700px){.plan .step{grid-template-columns:1fr}}
+
+table.typos{width:100%;border-collapse:collapse;font-size:14px}
+table.typos td,table.typos th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.typos th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+table.typos td:nth-child(2){color:#ff8fc4;text-decoration:line-through;text-decoration-color:rgba(236,72,153,.6)}
+table.typos td:nth-child(3){color:var(--volt);font-weight:700}
+
+footer{padding:80px 0 60px;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--volt);color:var(--ink);font-weight:800;padding:10px 20px;border-radius:99px;transition:.25s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media print{nav.top{display:none}section{padding:60px 0;break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<!-- ====== SVG LIBRARY ====== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Lâmpada facetada (geometria medida sobre o PNG oficial do Canva, dez/2026) -->
+    <symbol id="bulb" viewBox="0 0 690 690">
+      <g fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+        <polygon points="216,127 347,80 478,126 524,265 414,496 276,496 166,265"/>
+        <path d="M216 127 L524 265 M166 265 H524 M216 127 L276 496 M166 265 L414 496"/>
+        <path d="M271 540 H416 M271 576 H416 M271 611 H416"/>
+      </g>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 100 100">
+      <path fill="currentColor" d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+      eLab Brand Book
+    </a>
+    <ul>
+      <li><a href="#diagnostico">Diagnóstico</a></li>
+      <li><a href="#plataforma">Plataforma</a></li>
+      <li><a href="#voz">Voz</a></li>
+      <li><a href="#logo">Logo</a></li>
+      <li><a href="#cores">Cores</a></li>
+      <li><a href="#tipografia">Tipografia</a></li>
+      <li><a href="#grafismos">Grafismos</a></li>
+      <li><a href="#aplicacoes">Aplicações</a></li>
+      <li><a href="#arquitetura">Arquitetura</a></li>
+      <li><a href="#plano">Plano</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ====== HERO ====== -->
+<header class="hero" id="top">
+  <div class="blob1"></div><div class="blob2"></div>
+  <div class="wrap">
+    <svg class="hero-mark" viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+    <span class="eyebrow"><svg><use href="#spark"/></svg>Brand Book · Laboratório de Empreendedorismo da USP</span>
+    <h1 class="display" style="margin-top:18px"><span>Se parece</span><span class="g">loucura,</span><span>é marca.</span></h1>
+    <p class="lead" style="margin-top:28px">Análise completa da marca eLab USP e consolidação da identidade visual. Este documento junta o que a apresentação institucional, o eLabômetro 2026.2 e o Instagram @elab_usp já dizem e transforma tudo num sistema único de regras.</p>
+    <div class="meta">
+      <span class="pill">Versão 1.0 · dez/2026</span>
+      <span class="pill">Fontes: Manual do eLaber 2026.2 · eLabômetro 2026.2 · @elab_usp</span>
+    </div>
+  </div>
+</header>
+
+<!-- ====== 01 DIAGNÓSTICO ====== -->
+<section id="diagnostico">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div>
+        <span class="eyebrow"><svg><use href="#spark"/></svg>Como a marca está hoje?</span>
+        <h2 class="display">Diagnóstico</h2>
+      </div>
+    </div>
+
+    <p class="lead">A marca está no meio de uma <b class="g">virada visual</b>. A partir de julho de 2026 o feed, a apresentação institucional e os destaques passaram a falar a mesma língua: preto, verde-volt, violeta, tipografia condensada e pesada, fotos P&amp;B em retícula. É uma identidade forte e reconhecível. O que falta é consolidar. O logo ainda é da fase anterior, há duas versões de cada cor principal, cada sub-marca inventa sua própria paleta e não existe arquivo-mestre de nada.</p>
+
+    <div class="grid g4" style="margin:48px 0">
+      <div class="stat"><div class="n">+10</div><div class="l">anos de atuação</div></div>
+      <div class="stat vi"><div class="n">+17</div><div class="l">startups desenvolvidas</div></div>
+      <div class="stat ink"><div class="n">3.298</div><div class="l">seguidores · 217 posts</div></div>
+      <div class="stat"><div class="n">4,67</div><div class="l">autonomia: nota mais alta do eLabômetro</div></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="era old">
+        <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">Até jun/2026</span>
+        <h3 style="margin-top:14px">Era Roxa</h3>
+        <div class="swatches"><i style="background:#6A1FAC"></i><i style="background:#E8E53A"></i><i style="background:#F37021"></i><i style="background:#fff"></i></div>
+        <p style="color:#eadcff;font-size:15px">Roxo profundo, amarelo, laranja (Mete Marcha), céus estrelados e astronautas (Lidere), sans arredondada. Cada evento tinha uma estética própria e a marca-mãe ficava escondida num selo pequeno.</p>
+      </div>
+      <div class="era new">
+        <span class="pill ok">Jul/2026 →</span>
+        <h3 style="margin-top:14px" class="g">Era Volt</h3>
+        <div class="swatches"><i style="background:#141313"></i><i style="background:#C6FF34"></i><i style="background:#8C52FF"></i><i style="background:#F1F1F1"></i></div>
+        <p style="color:#d6d6d6;font-size:15px">Preto-tinta, verde-volt e violeta elétrico. Manchetes condensadas gigantes, retícula em P&amp;B, blobs, explosões e a estrela de 4 pontas. É a direção certa e este brand book a oficializa.</p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h4>Scorecard da marca (0–10)</h4>
+        <div class="score"><b>Diferenciação visual</b><span class="n g">8,5</span><div class="bar"><i style="width:85%;background:var(--volt)"></i></div><p>Volt + violeta sobre preto foge do azul institucional de entidades USP e do “startup genérico”.</p></div>
+        <div class="score"><b>Clareza de propósito</b><span class="n g">8</span><div class="bar"><i style="width:80%;background:var(--volt)"></i></div><p>Propósito, missão e valores estão bem escritos e são memoráveis.</p></div>
+        <div class="score"><b>Voz &amp; tom</b><span class="n g">8</span><div class="bar"><i style="width:80%;background:var(--volt)"></i></div><p>Provocativa e com humor (“Podíamos ter feito uma planilha, mas fizemos um produto”).</p></div>
+        <div class="score"><b>Consistência entre canais</b><span class="n" style="color:#F59E0B">5,5</span><div class="bar"><i style="width:55%;background:#F59E0B"></i></div><p>Feed novo e deck institucional batem; o eLabômetro usa outras fontes e outra paleta, e as sub-marcas fogem do sistema.</p></div>
+        <div class="score"><b>Governança de ativos</b><span class="n" style="color:#EC4899">3</span><div class="bar"><i style="width:30%;background:#EC4899"></i></div><p>O logo só existe em bitmap de baixa resolução, a cor do selo não pertence à paleta e não há templates oficiais.</p></div>
+      </div>
+      <div class="grid" style="gap:20px">
+        <div class="card">
+          <h4>O que já funciona</h4>
+          <ul>
+            <li><b>Contraste extremo</b>: preto + volt é legível e salta no feed.</li>
+            <li><b>Manchete como imagem</b>: o texto gigante é o protagonista do post.</li>
+            <li><b>Retícula P&amp;B em fotos de membros</b>: dá unidade a fotos de qualidade irregular.</li>
+            <li><b>Valores que viram post</b>: “Se parece loucura, estamos no caminho certo” saiu do deck e foi parar no feed.</li>
+            <li><b>Avatar e destaques</b> já usam o sistema novo: círculo volt e capas lisas nas 3 cores.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>O que trava a consolidação</h4>
+          <ul>
+            <li><b>Logo legado</b>: o selo roxo #6A1FAC e o “USP” roxo têm contraste de 2,1:1 sobre preto, abaixo do mínimo de legibilidade.</li>
+            <li><b>Duas cores de cada</b>: o verde aparece como #C6FF34 e #B8FF00, o roxo como #8C52FF e #6A1FAC.</li>
+            <li><b>Três sistemas tipográficos</b>: Heading Now + Montserrat no deck, Bebas Neue + DM Sans no eLabômetro e uma sans arredondada nos posts antigos.</li>
+            <li><b>Marca d’água do Canva</b> visível no slide “O que valorizamos no eLab?”.</li>
+            <li><b>Grafia instável</b>: eLab, ELAB, Elab; Hackaton, hackathon; erros de digitação no deck.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;border-color:var(--violet)">
+      <h4 style="color:var(--violet)">Marca de dentro pra fora: o que o eLabômetro diz sobre a marca</h4>
+      <div class="grid g3" style="margin-top:10px">
+        <p><b class="g">A promessa se cumpre.</b> A marca vende autonomia e ousadia, e “Autonomia para propor ideias” recebeu a maior nota (4,67). “Recomendaria o eLab como lugar para aprender” ficou em 4,52, e ninguém deu nota abaixo de 3.</p>
+        <p><b style="color:#EC4899">O pilar “Conectar” é o mais fraco internamente.</b> “Espaços de integração entre áreas” teve a menor nota (3,29). O gap de 1,38 ponto mostra que a marca promete conexão, mas o membro ainda não a sente.</p>
+        <p><b class="v">Implicação para a marca:</b> a comunicação interna (onboarding, rituais, calendário) precisa usar o mesmo sistema visual do feed. Uma marca consistente por dentro ajuda a fechar o gap de integração.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 02 PLATAFORMA ====== -->
+<section id="plataforma" class="on-volt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div>
+        <span class="eyebrow"><svg><use href="#spark"/></svg>Por que existimos?</span>
+        <h2 class="display">Plataforma de marca</h2>
+      </div>
+    </div>
+
+    <div class="grid g2" style="gap:40px;margin-bottom:56px">
+      <div>
+        <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px">Propósito</h4>
+        <p class="statement">Transformar a sociedade brasileira em mais empreendedora.</p>
+      </div>
+      <div>
+        <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px">Missão</h4>
+        <p class="statement">Desenvolvemos lideranças capazes de construir novos caminhos, empresas e organizações.</p>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="pillar"><div class="caps">Inspirar</div><p>Eventos, talks e conteúdo que mostram que empreender é possível, inclusive para quem ainda não se vê empreendedor.</p></div>
+      <div class="pillar"><div class="caps">Capacitar</div><p>Cursos, imersões, mentorias e trilhas (Lidere, Mete Marcha, Academy) que transformam vontade em competência.</p></div>
+      <div class="pillar"><div class="caps">Conectar</div><p>Hackathons, comunidade e parceiros que aproximam a USP do mercado e as pessoas umas das outras.</p></div>
+    </div>
+
+    <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin:56px 0 16px">Valores</h4>
+    <div class="grid g3 values">
+      <div class="card"><svg style="color:var(--violet)"><use href="#spark"/></svg><h3>Inovação é o caminho</h3><p>Os maiores impactos vêm de novas ideias colocadas em prática para resolver problemas reais.</p></div>
+      <div class="card"><svg style="color:var(--violet)"><use href="#spark"/></svg><h3>Diversidade é potência</h3><p>As melhores soluções surgem quando perspectivas diferentes trabalham juntas.</p></div>
+      <div class="card"><svg style="color:var(--violet)"><use href="#spark"/></svg><h3>Se parece loucura, então está no caminho certo</h3><p>Ousadia de sonhar grande, assumir riscos e criar o que ainda não existe.</p></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:40px">
+      <div class="card">
+        <h4>Posicionamento</h4>
+        <p style="font-size:17px;line-height:1.5"><b>Para</b> estudantes de qualquer curso da USP que querem tirar ideias do papel, <b>o eLab é</b> o laboratório de empreendedorismo da universidade que <b>forma Builders</b> (pessoas com agilidade, inteligência emocional, pensamento crítico e aprendizado contínuo) <b>porque</b> une prática real, comunidade e mercado num ambiente que premia a ousadia.</p>
+      </div>
+      <div class="card">
+        <h4>Público e persona</h4>
+        <p style="font-size:17px;line-height:1.5"><b>O Builder.</b> Profissional de qualquer área, com autonomia para testar soluções e criar melhorias reais no dia a dia. Vive num mundo V.U.C.A. e quer prosperar na incerteza, não fugir dela.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <span class="pill" style="background:var(--ink);color:var(--volt)">Calouros curiosos</span>
+          <span class="pill" style="background:var(--ink);color:var(--volt)">Fundadores early-stage</span>
+          <span class="pill" style="background:var(--ink);color:var(--volt)">Parceiros &amp; mercado</span>
+          <span class="pill" style="background:var(--ink);color:var(--volt)">eLabers (interno)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h4>Assinaturas de marca</h4>
+      <div class="grid g3" style="margin-top:8px">
+        <p class="caps" style="font-size:40px">O laboratório de ideias da USP</p>
+        <p class="caps" style="font-size:40px">Prospere na incerteza</p>
+        <p class="caps" style="font-size:40px">Se parece loucura, vem.</p>
+      </div>
+      <p class="small" style="color:#333;margin-top:14px">A primeira já aparece no feed e é a assinatura institucional oficial. As outras duas são opções de campanha, derivadas do deck (“prosperar na incerteza”) e do valor 3.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 03 VOZ ====== -->
+<section id="voz">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <div>
+        <span class="eyebrow"><svg><use href="#spark"/></svg>Como a gente fala?</span>
+        <h2 class="display">Personalidade &amp; voz</h2>
+      </div>
+    </div>
+
+    <div class="grid g2" style="gap:40px;align-items:start">
+      <div>
+        <p class="lead">Arquétipo: <b class="g">Rebelde-Criador</b>. O eLab questiona o caminho padrão (“O eLab não é o que você imagina”) e entrega algo construído (“mas fizemos um produto”). Fala como um colega veterano que já errou, aprendeu e te puxa pra fazer junto, não como uma instituição.</p>
+        <div class="grid g2" style="margin-top:28px;gap:12px">
+          <div class="card" style="padding:20px"><h3 class="g" style="font-size:22px">Provocativo</h3><p>Abre com pergunta ou tensão.</p></div>
+          <div class="card" style="padding:20px"><h3 class="g" style="font-size:22px">Direto</h3><p>Frases curtas e verbos de ação.</p></div>
+          <div class="card" style="padding:20px"><h3 class="g" style="font-size:22px">Irreverente</h3><p>Humor, ironia, meme na medida certa.</p></div>
+          <div class="card" style="padding:20px"><h3 class="g" style="font-size:22px">Generoso</h3><p>Entrega conteúdo útil e sem jargão.</p></div>
+        </div>
+      </div>
+      <div class="card" style="background:var(--violet);border:0">
+        <p class="quote">“Podíamos ter feito uma planilha, <span class="g">mas fizemos um produto</span>”</p>
+        <p class="quote" style="margin-top:26px">“Toda startup já foi só uma <span class="g">‘ideia ruim’</span>”</p>
+        <p class="quote" style="margin-top:26px">“O eLab não é o que você <span class="g">imagina</span>”</p>
+        <p class="small" style="color:#e9e0ff;margin-top:20px">Manchetes reais do @elab_usp: o padrão a seguir.</p>
+      </div>
+    </div>
+
+    <h4 class="small" style="text-transform:uppercase;letter-spacing:.1em;margin:56px 0 14px;font-weight:800">Tom por contexto</h4>
+    <div class="tone">
+      <div class="h">Contexto</div><div class="h">Tom</div><div class="h">Exemplo</div>
+      <div class="k">Feed / Reels</div><div>Provocativo, curto, com punchline</div><div>“Qual a área que mais trabalha no eLab?”</div>
+      <div class="k">Processo seletivo</div><div>Convite + urgência, sem promessas vazias</div><div>“Você já parou pra pensar onde uma decisão pode te levar?”</div>
+      <div class="k">Parceiros</div><div>Confiante, com dados e prova</div><div>“+17 startups desenvolvidas, +30 cursos da USP representados.”</div>
+      <div class="k">Interno (eLabers)</div><div>Transparente, próximo, acolhedor</div><div>“Escolhas diárias constroem culturas extraordinárias.”</div>
+    </div>
+
+    <div class="dodont" style="margin-top:40px">
+      <div class="card do">
+        <h4 class="g">Faça</h4>
+        <div class="ex"><b style="background:var(--volt)">✓</b><span>Use <b>verbos no imperativo</b>: “Mete marcha nas suas ideias”, “Vem”.</span></div>
+        <div class="ex"><b style="background:var(--volt)">✓</b><span>Destaque <b>uma palavra</b> da manchete em volt ou violeta, nunca três.</span></div>
+        <div class="ex"><b style="background:var(--volt)">✓</b><span>Prove com números: anos, startups, nota do eLabômetro.</span></div>
+        <div class="ex"><b style="background:var(--volt)">✓</b><span>Escreva <b>eLab</b> (e minúsculo, L maiúsculo) em todo texto corrido.</span></div>
+      </div>
+      <div class="card dont">
+        <h4 style="color:#EC4899">Evite</h4>
+        <div class="ex"><b style="background:#EC4899">✕</b><span>Corporativês: “sinergia”, “soluções disruptivas inovadoras”.</span></div>
+        <div class="ex"><b style="background:#EC4899">✕</b><span>Grafias “Elab”, “E-lab” ou “ELab”. Em caixa-alta, “ELAB” só dentro de manchete toda em caixa-alta.</span></div>
+        <div class="ex"><b style="background:#EC4899">✕</b><span>Mais de 2 emojis por legenda, ou emoji no lugar de palavra.</span></div>
+        <div class="ex"><b style="background:#EC4899">✕</b><span>Texto longo dentro da arte: o detalhe vai pra legenda ou carrossel.</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h4>Glossário oficial</h4>
+      <div class="grid g4" style="gap:14px;margin-top:6px">
+        <p><b class="g">eLab</b><br>Nome da marca. “eLab USP” na 1ª menção para público externo.</p>
+        <p><b class="g">eLaber</b><br>Membro do eLab (plural: eLabers).</p>
+        <p><b class="g">Builder</b><br>Perfil que o eLab forma. Sempre com B maiúsculo.</p>
+        <p><b class="g">hackathon</b><br>Grafia correta (não “hackaton”).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 04 LOGO ====== -->
+<section id="logo" style="background:#0f0e0e">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div>
+        <span class="eyebrow"><svg><use href="#spark"/></svg>A lâmpada facetada</span>
+        <h2 class="display">Logo</h2>
+      </div>
+    </div>
+
+    <p class="lead">O símbolo é uma <b>lâmpada lapidada</b>, ideia com arestas e em construção, dentro de um círculo. É o ativo mais reconhecível da marca e deve ser mantido. O que muda é a cor: o selo sai do roxo legado <code>#6A1FAC</code> e passa para o <b class="g">Volt</b>, como o avatar do Instagram já faz.</p>
+
+    <div class="grid g2" style="margin-top:44px">
+      <div class="logo-stage" style="background:var(--ink)">
+        <span class="tag">Principal · sobre Tinta</span>
+        <div class="lockup">
+          <svg viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+          <span class="wm">eLab<em class="g">USP</em></span>
+        </div>
+      </div>
+      <div class="logo-stage" style="background:var(--volt);color:var(--ink)">
+        <span class="tag">Sobre Volt</span>
+        <div class="lockup">
+          <svg viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#141313"/><use href="#bulb" width="690" height="690" color="#C6FF34"/></svg>
+          <span class="wm">eLab<em>USP</em></span>
+        </div>
+      </div>
+      <div class="logo-stage" style="background:var(--violet)">
+        <span class="tag">Sobre Violeta</span>
+        <div class="lockup">
+          <svg viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+          <span class="wm">eLab<em style="color:var(--paper)">USP</em></span>
+        </div>
+      </div>
+      <div class="logo-stage" style="background:var(--paper);color:var(--ink)">
+        <span class="tag">Monocromática · Papel</span>
+        <div class="lockup">
+          <svg viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#141313"/><use href="#bulb" width="690" height="690" color="#F1F1F1"/></svg>
+          <span class="wm">eLab<em>USP</em></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card" style="display:grid;place-items:center;gap:14px">
+        <h4 style="justify-self:start">Área de proteção</h4>
+        <div class="clearspace"><svg viewBox="0 0 690 690" width="110" height="110"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg></div>
+        <p class="small">Margem mínima = <b>x</b> = metade do diâmetro do círculo, em todos os lados.</p>
+      </div>
+      <div class="card">
+        <h4>Tamanho mínimo</h4>
+        <div style="display:flex;align-items:flex-end;gap:22px;margin:16px 0">
+          <svg viewBox="0 0 690 690" width="72" height="72"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+          <svg viewBox="0 0 690 690" width="40" height="40"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+          <svg viewBox="0 0 690 690" width="24" height="24"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+        </div>
+        <p class="small">Símbolo: 24 px na tela / 8 mm no impresso. Lockup completo: 120 px / 30 mm. Abaixo disso, use só o símbolo.</p>
+      </div>
+      <div class="card">
+        <h4>Selo de canto</h4>
+        <p>O símbolo sozinho entra no canto inferior esquerdo de slides e posts, como já é feito no deck. Diâmetro = 7% da largura da peça.</p>
+        <div style="margin-top:16px;aspect-ratio:16/9;background:var(--violet);border-radius:14px;position:relative">
+          <svg viewBox="0 0 690 690" style="position:absolute;left:4%;bottom:6%;width:9%"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <h4 class="small" style="text-transform:uppercase;letter-spacing:.1em;margin:44px 0 14px;font-weight:800">Usos incorretos</h4>
+    <div class="donts">
+      <div class="dont-tile"><div class="stage"><svg viewBox="0 0 690 690" width="90" height="90"><circle cx="345" cy="345" r="330" fill="#6A1FAC"/><use href="#bulb" width="690" height="690" color="#141313"/></svg></div><p>Usar o roxo legado #6A1FAC (2,1:1 sobre preto)</p></div>
+      <div class="dont-tile"><div class="stage"><svg viewBox="0 0 690 690" width="120" height="70" preserveAspectRatio="none"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg></div><p>Distorcer ou achatar</p></div>
+      <div class="dont-tile"><div class="stage" style="background:repeating-linear-gradient(45deg,#8C52FF 0 12px,#C6FF34 12px 24px);border-radius:12px"><svg viewBox="0 0 690 690" width="70" height="70"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg></div><p>Aplicar sobre fundo poluído sem área de proteção</p></div>
+      <div class="dont-tile"><div class="stage"><svg viewBox="0 0 690 690" width="90" height="90" style="filter:drop-shadow(6px 8px 0 #EC4899)"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg></div><p>Adicionar sombra, brilho ou contorno</p></div>
+    </div>
+    <p class="small" style="margin-top:20px">⚠️ O símbolo acima foi <b>vetorizado a partir da apresentação institucional</b>, porque o único arquivo existente é um bitmap de baixa resolução. O wordmark “eLab” foi reproduzido em Montserrat ExtraBold, a fonte mais próxima. Antes de produzir peças impressas, gere o arquivo-mestre em SVG/AI (ver Plano, passo 01).</p>
+  </div>
+</section>
+
+<!-- ====== 05 CORES ====== -->
+<section id="cores">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05</div>
+      <div>
+        <span class="eyebrow"><svg><use href="#spark"/></svg>Clique no código para copiar</span>
+        <h2 class="display">Cores</h2>
+      </div>
+    </div>
+    <p class="lead">Quatro cores fazem a marca. Os valores abaixo foram <b>amostrados dos pixels</b> da apresentação institucional e unificam as variações encontradas.</p>
+
+    <div class="grid g4" style="margin-top:44px">
+      <div class="swatch">
+        <div class="chip" style="background:#141313;border-bottom:1px solid var(--line)"><span class="caps">Tinta</span><small>Base · 50%</small></div>
+        <div class="info"><button class="copy" data-c="#141313"><code>#141313</code></button><span class="m">RGB 20 19 19 · CMYK 0 5 5 92</span><span class="role">Fundo dominante. Substitui o preto puro (#000) que aparece em alguns slides.</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#C6FF34;color:#141313"><span class="caps">Volt</span><small style="color:#141313">Assinatura · 25%</small></div>
+        <div class="info"><button class="copy" data-c="#C6FF34"><code>#C6FF34</code></button><span class="m">RGB 198 255 52 · CMYK 22 0 80 0 · Pantone ≈ 375/802</span><span class="role">A cor da marca. Destaques, fundos de impacto, o selo do logo. <b>Unifica #B8FF00.</b></span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#8C52FF"><span class="caps">Violeta</span><small style="color:#fff">Energia · 20%</small></div>
+        <div class="info"><button class="copy" data-c="#8C52FF"><code>#8C52FF</code></button><span class="m">RGB 140 82 255 · CMYK 45 68 0 0 · Pantone ≈ 2665</span><span class="role">Segunda voz: blobs, citações, palavras de destaque. Ponte com a herança roxa.</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#F1F1F1;color:#141313"><span class="caps">Papel</span><small style="color:#141313">Texto · 5%</small></div>
+        <div class="info"><button class="copy" data-c="#F1F1F1"><code>#F1F1F1</code></button><span class="m">RGB 241 241 241 · CMYK 0 0 0 5</span><span class="role">Texto sobre Tinta e Violeta, e fundos claros pontuais.</span></div>
+      </div>
+    </div>
+
+    <div class="ratio">
+      <div style="flex:50;background:#141313;border:1px solid var(--line);border-radius:20px 0 0 20px">50 Tinta</div>
+      <div style="flex:25;background:#C6FF34;color:#141313">25 Volt</div>
+      <div style="flex:20;background:#8C52FF">20 Violeta</div>
+      <div style="flex:5;background:#F1F1F1;color:#141313;padding:10px 6px">5</div>
+    </div>
+    <p class="small">Proporção de referência no conjunto de peças (feed ou deck inteiro), não em cada peça. Cada peça usa no máximo 3 das 4 cores.</p>
+
+    <div class="grid g2" style="margin-top:44px">
+      <div class="card">
+        <h4>Cores de apoio</h4>
+        <div class="grid g2" style="gap:14px;margin-top:10px">
+          <div><div style="height:70px;border-radius:14px;background:#252736"></div><p style="margin-top:8px"><b>Sombra Retícula</b> <code>#252736</code><br><span class="small">Só nos tons escuros das fotos duotone.</span></p></div>
+          <div><div style="height:70px;border-radius:14px;background:#6A1FAC"></div><p style="margin-top:8px"><b>Roxo Legado</b> <code>#6A1FAC</code><br><span class="small">Aposentado. Só em material histórico.</span></p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Paleta de dados (uso restrito a gráficos)</h4>
+        <p>No eLabômetro, cada seção ganhou uma cor própria. Para relatórios, a ordem de uso passa a ser: <b>Volt → Violeta → Papel</b>. As cores abaixo entram só quando um gráfico precisa de mais de 3 categorias ou de semântica (bom/atenção/crítico).</p>
+        <div class="data-row">
+          <span><i style="background:#34D399"></i>Positivo</span>
+          <span><i style="background:#38BDF8"></i>Neutro</span>
+          <span><i style="background:#F59E0B"></i>Atenção</span>
+          <span><i style="background:#EC4899"></i>Crítico</span>
+        </div>
+      </div>
+    </div>
+
+    <h4 class="small" style="text-transform:uppercase;letter-spacing:.1em;margin:44px 0 14px;font-weight:800">Combinações e contraste (WCAG)</h4>
+    <div class="contrast">
+      <div class="ct" style="background:#141313;color:#C6FF34"><span class="big">Volt</span><span class="r"><span>sobre Tinta</span><span>15,7:1 · AAA</span></span></div>
+      <div class="ct" style="background:#C6FF34;color:#141313"><span class="big">Tinta</span><span class="r"><span>sobre Volt</span><span>15,7:1 · AAA</span></span></div>
+      <div class="ct" style="background:#141313;color:#F1F1F1"><span class="big">Papel</span><span class="r"><span>sobre Tinta</span><span>16,4:1 · AAA</span></span></div>
+      <div class="ct" style="background:#8C52FF;color:#141313"><span class="big">Tinta</span><span class="r"><span>sobre Violeta</span><span>4,2:1 · AA grande</span></span></div>
+      <div class="ct" style="background:#8C52FF;color:#F1F1F1"><span class="big">Papel</span><span class="r"><span>sobre Violeta</span><span>3,9:1 · AA grande</span></span></div>
+      <div class="ct" style="background:#141313;color:#8C52FF"><span class="big">Violeta</span><span class="r"><span>sobre Tinta</span><span>4,2:1 · AA grande</span></span></div>
+      <div class="ct" style="background:#C6FF34;color:#8C52FF"><span class="big">Violeta</span><span class="r"><span>sobre Volt</span><span>3,7:1 · só títulos</span></span></div>
+      <div class="ct" style="background:#141313;color:#6A1FAC;border-color:#EC4899"><span class="big">Legado</span><span class="r"><span>sobre Tinta</span><span style="color:#EC4899">2,1:1 · reprova</span></span></div>
+    </div>
+    <p class="small" style="margin-top:12px">Regra prática: <b>texto corrido só em Volt, Papel ou Tinta</b>. Violeta é cor de manchete (≥ 24 px bold), nunca de parágrafo.</p>
+  </div>
+</section>
+
+<!-- ====== 06 TIPOGRAFIA ====== -->
+<section id="tipografia" style="background:#0f0e0e">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06</div>
+      <div>
+        <span class="eyebrow"><svg><use href="#spark"/></svg>Três vozes, papéis fixos</span>
+        <h2 class="display">Tipografia</h2>
+      </div>
+    </div>
+    <p class="lead" style="margin-bottom:44px">Hoje convivem três sistemas: Heading Now + Montserrat no deck, Bebas Neue + DM Sans no eLabômetro e uma sans arredondada nos posts antigos. A partir daqui o sistema é um só, e cada fonte tem um papel fixo.</p>
+
+    <div class="specimen">
+      <div>
+        <span class="pill vi">Display · títulos</span>
+        <div class="Aa display" style="margin-top:14px">Aa</div>
+        <p class="display" style="font-size:40px;margin-top:10px">Builders</p>
+      </div>
+      <dl>
+        <dt>Fonte</dt><dd><b>Heading Now 66 Bold</b> (Canva / Fontshare)</dd>
+        <dt>Substituta web</dt><dd>Archivo Black / Archivo 900 condensado (usada nesta página)</dd>
+        <dt>Uso</dt><dd>Títulos de slide, palavras-manifesto (“Propósito”, “Missão”), números gigantes</dd>
+        <dt>Regra</dt><dd>Caixa alta e baixa, entrelinha 0,9–1,0, tracking −2%</dd>
+      </dl>
+    </div>
+    <div class="specimen">
+      <div>
+        <span class="pill ok">Impacto · feed</span>
+        <div class="Aa caps" style="margin-top:14px">AA</div>
+        <p class="caps" style="font-size:52px;margin-top:10px">O eLab não é o que você <span class="g">imagina</span></p>
+      </div>
+      <dl>
+        <dt>Fonte</dt><dd><b>Bebas Neue</b> (Google Fonts, gratuita)</dd>
+        <dt>Uso</dt><dd>Manchetes de post, capas de carrossel, títulos de relatório</dd>
+        <dt>Regra</dt><dd>Sempre caixa-alta, entrelinha 0,85–0,9, máx. 6 palavras por linha. Uma palavra em destaque de cor.</dd>
+      </dl>
+    </div>
+    <div class="specimen">
+      <div>
+        <span class="pill" style="background:var(--paper);color:var(--ink)">Texto · leitura</span>
+        <div class="Aa" style="font-family:Montserrat;font-weight:600;margin-top:14px">Aa</div>
+        <p style="font-size:18px;margin-top:10px">Acreditamos que os maiores impactos vêm de novas ideias colocadas em prática para resolver problemas reais.</p>
+      </div>
+      <dl>
+        <dt>Fonte</dt><dd><b>Montserrat</b> 400 / 600 / 800 (Google Fonts)</dd>
+        <dt>Uso</dt><dd>Parágrafos, legendas, labels, dados e documentos (inclusive o eLabômetro, no lugar do DM Sans)</dd>
+        <dt>Regra</dt><dd>Mín. 14 px na tela / 9 pt no impresso. Negrito 800 para destacar dentro do texto, como no slide “Builders”.</dd>
+      </dl>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <h4>Escala tipográfica (base 16 px · razão 1,333)</h4>
+      <div class="scale">
+        <div><small>Display · 96 px</small><span class="display" style="font-size:clamp(48px,7vw,96px)">Propósito</span></div>
+        <div><small>H1 Bebas · 64 px</small><span class="caps" style="font-size:clamp(40px,5vw,64px)">Vivemos num mundo <span class="g">V.U.C.A.</span></span></div>
+        <div><small>H2 · 36 px</small><span class="display" style="font-size:36px;font-weight:800">Inovação é o caminho</span></div>
+        <div><small>Eyebrow · 18 px</small><span class="eyebrow" style="font-size:18px"><svg><use href="#spark"/></svg>O que nós fazemos?</span></div>
+        <div><small>Corpo · 16 px</small><span>Desenvolvemos lideranças capazes de construir novos caminhos, empresas e organizações.</span></div>
+        <div><small>Legenda · 13 px</small><span class="small">Fonte: Pesquisa de Clima eLab 2026 · n = 21</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 07 GRAFISMOS + FOTO ====== -->
+<section id="grafismos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07</div>
+      <div>
+        <span class="eyebrow"><svg><use href="#spark"/></svg>O kit de formas</span>
+        <h2 class="display">Grafismos &amp; fotografia</h2>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="gfx" style="background:var(--ink-2);border:1px solid var(--line)">
+        <svg viewBox="0 0 100 100" style="position:absolute;width:150px;top:30px;left:50%;transform:translateX(-50%);color:var(--volt)"><use href="#spark"/></svg>
+        <div class="lbl">Estrela de 4 pontas<small>A assinatura. Abre perguntas-eyebrow e marca valores. Volt sobre escuro, Violeta sobre Volt.</small></div>
+      </div>
+      <div class="gfx" style="background:var(--violet)">
+        <div style="position:absolute;width:260px;height:260px;border-radius:50%;background:var(--ink);right:-80px;top:-70px"></div>
+        <div style="position:absolute;width:200px;height:200px;border-radius:50%;background:var(--volt);left:-60px;top:-40px"></div>
+        <div class="lbl">Blobs e círculos<small>Formas orgânicas que vazam da borda. Nunca inteiras no quadro.</small></div>
+      </div>
+      <div class="gfx" style="background:var(--volt);color:var(--ink)">
+        <svg viewBox="0 0 200 200" style="position:absolute;width:210px;top:-10px;right:-30px"><polygon fill="#141313" points="100,0 118,62 182,38 140,90 200,118 134,124 150,190 100,142 48,196 64,128 0,112 60,88 20,30 84,58"/></svg>
+        <div class="lbl">Explosão / starburst<small>Para chamadas de impacto (“Se parece loucura…”). Uma por peça.</small></div>
+      </div>
+      <div class="gfx" style="background:var(--ink-2);border:1px solid var(--line)">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polygon fill="#C6FF34" points="300,0 160,70 300,130"/><polygon fill="#C6FF34" points="300,160 200,200 300,200"/><polygon fill="#C6FF34" points="190,0 300,0 180,20"/></svg>
+        <div class="lbl">Cortes triangulares<small>Rasgos diagonais entre Volt e Tinta (slides “Missão” e “Frentes”).</small></div>
+      </div>
+      <div class="gfx" style="background:var(--ink-2);border:1px solid var(--line)">
+        <span class="display" style="position:absolute;font-size:260px;line-height:.7;top:10px;left:16px;color:var(--violet)">“</span>
+        <div class="lbl">Aspas gigantes<small>Moldura de citações e conceitos (“Builders”). Sempre em Violeta.</small></div>
+      </div>
+      <div class="gfx" style="background:var(--ink-2);border:1px solid var(--line)">
+        <div class="halftone" style="position:absolute;inset:0"></div>
+        <div class="lbl" style="background:var(--ink);padding:10px 12px;border-radius:12px;align-self:flex-start">Retícula (halftone)<small>Textura-assinatura das fotos de pessoas e fundos.</small></div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:44px">
+      <div class="card">
+        <h4>Fotografia: receita</h4>
+        <ul>
+          <li><b>Sempre P&amp;B.</b> A cor vem do layout, nunca da foto.</li>
+          <li><b>Pessoas recortadas + retícula</b> (pontos de 4–6 px) sobre um blob Volt ou Violeta. Sombras puxadas para <code>#252736</code>.</li>
+          <li><b>Grupos e eventos:</b> P&amp;B com leve duotone violeta (multiply a 30%), como em “Segunda fase do processo seletivo”.</li>
+          <li><b>Contexto/mundo:</b> mosaico de fotos P&amp;B em grade irregular sobre Tinta (slide “Bom…”).</li>
+          <li>Gente real do eLab sempre que der. Banco de imagem só para conceito.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Evite</h4>
+        <ul>
+          <li>Fotos coloridas saturadas (ex.: o post laranja do Mete Marcha com Steve Jobs).</li>
+          <li>Céus estrelados, astronautas e luas como estética de programa: o espacial era da Era Roxa.</li>
+          <li>Elementos de template com marca d’água (o “papel rasgado” do deck ainda mostra “Canva”).</li>
+          <li>Rostos de figuras públicas sem contexto editorial claro.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 08 APLICAÇÕES ====== -->
+<section id="aplicacoes" class="on-violet">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08</div>
+      <div>
+        <span class="eyebrow" style="color:var(--volt)"><svg><use href="#spark"/></svg>O sistema em uso</span>
+        <h2 class="display">Aplicações</h2>
+      </div>
+    </div>
+    <p class="lead" style="margin-bottom:40px">Quatro moldes de post cobrem quase tudo o que o feed publica. Alterne o fundo a cada post (Tinta → Volt → Violeta) para o grid ganhar ritmo sem perder unidade.</p>
+
+    <div class="phone">
+      <div class="prof">
+        <svg viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+        <div>
+          <b style="font-size:18px">elab_usp</b>
+          <p style="font-size:13px;color:#cfcfcf">Laboratório de Empreendedorismo da USP</p>
+          <p style="font-size:13px;margin-top:6px">💡 Gerando ideias, startups e impacto real.<br>🚀 Transformando o Brasil em uma sociedade mais empreendedora.</p>
+        </div>
+      </div>
+      <div class="hl">
+        <div><i style="background:#8C52FF"><svg viewBox="0 0 100 100" style="color:#C6FF34"><use href="#spark"/></svg></i>Catálise</div>
+        <div><i style="background:#141313"><svg viewBox="0 0 100 100" style="color:#C6FF34"><use href="#spark"/></svg></i>Uspreendedores</div>
+        <div><i style="background:#C6FF34"><svg viewBox="0 0 100 100" style="color:#141313"><use href="#spark"/></svg></i>Quem somos?</div>
+        <div><i style="background:#8C52FF"><svg viewBox="0 0 100 100" style="color:#C6FF34"><use href="#spark"/></svg></i>Eventos</div>
+        <div><i style="background:#141313"><svg viewBox="0 0 100 100" style="color:#C6FF34"><use href="#spark"/></svg></i>Carreiras</div>
+      </div>
+      <div class="feed">
+        <!-- 1 Manchete -->
+        <div class="post" style="background:#141313">
+          <div style="position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:#8C52FF;right:-30%;top:-20%"></div>
+          <p class="caps" style="position:relative">O eLab não é o que você <span class="g" style="font-size:1.5em;display:block">imagina</span></p>
+          <svg class="badge" viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+        </div>
+        <!-- 2 Pergunta -->
+        <div class="post" style="background:#C6FF34;color:#141313">
+          <svg viewBox="0 0 100 100" style="width:22%;color:#8C52FF;margin-bottom:10px"><use href="#spark"/></svg>
+          <p class="caps">Qual área mais trabalha <span class="v">no eLab?</span></p>
+          <svg class="badge" viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#141313"/><use href="#bulb" width="690" height="690" color="#C6FF34"/></svg>
+        </div>
+        <!-- 3 Citação -->
+        <div class="post" style="background:#8C52FF">
+          <span class="display" style="position:absolute;top:2%;left:6%;font-size:120px;line-height:.8;color:#141313">“</span>
+          <p class="caps" style="position:relative">Toda startup já foi só uma <span class="g">ideia ruim</span></p>
+          <svg class="badge" viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+        </div>
+        <!-- 4 Dado -->
+        <div class="post" style="background:#141313">
+          <p style="font-size:12px;font-weight:700;color:#C6FF34;text-transform:uppercase;letter-spacing:.06em">eLabômetro 2026.2</p>
+          <p class="display" style="font-size:clamp(60px,9vw,110px);color:#C6FF34">4,67</p>
+          <p style="font-weight:700;font-size:14px;margin-top:6px">de 5 em autonomia para propor ideias</p>
+          <svg class="badge" viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+        </div>
+        <!-- 5 Manchete volt -->
+        <div class="post" style="background:#C6FF34;color:#141313">
+          <svg viewBox="0 0 200 200" style="position:absolute;width:62%;right:-20%;top:-18%"><polygon fill="#8C52FF" points="100,0 118,62 182,38 140,90 200,118 134,124 150,190 100,142 48,196 64,128 0,112 60,88 20,30 84,58"/></svg>
+          <p class="caps" style="position:relative">Se parece loucura, <span class="v">estamos no caminho certo</span></p>
+        </div>
+        <!-- 6 Programa (endossado) -->
+        <div class="post" style="background:#141313">
+          <div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 76%,#C6FF34 76% 88%,transparent 88%)"></div>
+          <p style="position:relative;font-size:12px;font-weight:700;color:#8C52FF;text-transform:uppercase;letter-spacing:.06em">Inscrições abertas</p>
+          <p class="caps" style="position:relative;font-size:clamp(34px,5vw,60px)">Mete <span class="g">Marcha</span></p>
+          <p style="position:relative;font-size:13px;margin-top:6px">Pré-incubadora do eLab</p>
+          <svg class="badge" viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-top:40px">
+      <div class="card" style="background:rgba(20,19,19,.35);border-color:rgba(255,255,255,.2)"><h3 class="g">Manchete</h3><p>Bebas gigante, 1 palavra em cor, blob vazando. Para posicionamento e opinião.</p></div>
+      <div class="card" style="background:rgba(20,19,19,.35);border-color:rgba(255,255,255,.2)"><h3 class="g">Pergunta</h3><p>Estrela + pergunta. Para engajamento e abertura de carrossel.</p></div>
+      <div class="card" style="background:rgba(20,19,19,.35);border-color:rgba(255,255,255,.2)"><h3 class="g">Citação</h3><p>Aspas gigantes sobre Violeta. Para valores, frases de membros e de palestrantes.</p></div>
+      <div class="card" style="background:rgba(20,19,19,.35);border-color:rgba(255,255,255,.2)"><h3 class="g">Dado</h3><p>Número Display em Volt sobre Tinta. Para provas, resultados e relatórios.</p></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:20px">
+      <div style="aspect-ratio:16/9;border-radius:22px;background:#C6FF34;color:#141313;position:relative;overflow:hidden;padding:6%">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polygon fill="#141313" points="300,0 200,0 230,18 300,10"/><polygon fill="#141313" points="300,30 190,92 300,150"/><polygon fill="#141313" points="300,165 180,178 210,200 300,200"/></svg>
+        <p class="display" style="font-size:clamp(40px,5vw,70px);position:relative">Missão</p>
+        <p class="eyebrow" style="color:#8C52FF;margin-top:8px;position:relative"><svg style="color:#8C52FF"><use href="#spark"/></svg>O que nós fazemos?</p>
+        <p style="font-family:var(--display);font-weight:800;font-stretch:85%;font-size:clamp(16px,1.6vw,22px);line-height:1.1;margin-top:6px;max-width:55%;position:relative">Desenvolvemos lideranças capazes de construir novos caminhos.</p>
+        <svg viewBox="0 0 690 690" style="position:absolute;left:4%;bottom:6%;width:7%"><circle cx="345" cy="345" r="330" fill="#141313"/><use href="#bulb" width="690" height="690" color="#C6FF34"/></svg>
+      </div>
+      <div style="aspect-ratio:16/9;border-radius:22px;background:#141313;position:relative;overflow:hidden;padding:6%">
+        <div style="position:absolute;left:0;right:0;top:0;height:5px;background:#8C52FF"></div>
+        <p style="font-size:11px;font-weight:700;color:#8C52FF;text-transform:uppercase;letter-spacing:.06em">eLabômetro · Seção 02</p>
+        <p class="caps" style="font-size:clamp(26px,3vw,42px);margin-top:6px">Clima geral: <span class="g">4,03</span> de 5</p>
+        <div style="display:grid;gap:9px;margin-top:16px;font-size:12px">
+          <div style="display:grid;grid-template-columns:1fr 2fr 34px;gap:8px;align-items:center"><span>Autonomia</span><span style="height:9px;background:#2a2929;border-radius:9px"><i style="display:block;height:100%;width:93%;background:#C6FF34;border-radius:9px"></i></span><b class="g">4,67</b></div>
+          <div style="display:grid;grid-template-columns:1fr 2fr 34px;gap:8px;align-items:center"><span>Aprendizado</span><span style="height:9px;background:#2a2929;border-radius:9px"><i style="display:block;height:100%;width:88%;background:#C6FF34;border-radius:9px"></i></span><b class="g">4,38</b></div>
+          <div style="display:grid;grid-template-columns:1fr 2fr 34px;gap:8px;align-items:center"><span>Clareza de metas</span><span style="height:9px;background:#2a2929;border-radius:9px"><i style="display:block;height:100%;width:71%;background:#8C52FF;border-radius:9px"></i></span><b class="v">3,57</b></div>
+          <div style="display:grid;grid-template-columns:1fr 2fr 34px;gap:8px;align-items:center"><span>Integração</span><span style="height:9px;background:#2a2929;border-radius:9px"><i style="display:block;height:100%;width:66%;background:#EC4899;border-radius:9px"></i></span><b style="color:#EC4899">3,29</b></div>
+        </div>
+      </div>
+    </div>
+    <p class="small" style="color:#ece4ff;margin-top:12px">À esquerda, o slide institucional. À direita, o eLabômetro redesenhado no sistema: Bebas no título, Montserrat no corpo, Volt e Violeta primeiro e a cor semântica só no ponto crítico.</p>
+  </div>
+</section>
+
+<!-- ====== 09 ARQUITETURA ====== -->
+<section id="arquitetura">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09</div>
+      <div>
+        <span class="eyebrow"><svg><use href="#spark"/></svg>Uma marca, muitos programas</span>
+        <h2 class="display">Arquitetura de marca</h2>
+      </div>
+    </div>
+    <p class="lead">Hoje cada programa tem identidade própria: Mete Marcha em laranja, Lidere com estética espacial, Catálise com outro símbolo. O resultado é que a marca-mãe some. O modelo recomendado é o <b class="g">endossado</b>: cada programa tem nome e grafismo próprios, mas usa as cores, as fontes e o selo do eLab.</p>
+
+    <div style="display:grid;place-items:center;margin:44px 0 28px">
+      <div style="display:flex;align-items:center;gap:16px;background:var(--ink-2);border:1px solid var(--volt);border-radius:99px;padding:14px 28px 14px 14px">
+        <svg viewBox="0 0 690 690" width="54" height="54"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+        <span class="caps" style="font-size:40px">eLab USP <span class="m" style="font-size:.5em">· marca-mãe</span></span>
+      </div>
+    </div>
+
+    <div class="arch">
+      <div class="sub"><span class="pill vi">Comunidade</span><p class="caps" style="margin-top:10px">Uspreendedores</p><p>Hackathon: problema real do mercado em poucas horas.</p><div class="tagrow"><span class="pill ok">Volt</span></div></div>
+      <div class="sub"><span class="pill vi">Inovação</span><p class="caps" style="margin-top:10px">Mete Marcha</p><p>Pré-incubadora. Hoje usa laranja: migrar para Volt + listras de velocidade.</p><div class="tagrow"><span class="pill ok">Volt</span><span class="pill warn">sai o laranja</span></div></div>
+      <div class="sub"><span class="pill vi">Capacitar</span><p class="caps" style="margin-top:10px">Lidere</p><p>Treinamento de liderança. Trocar o céu estrelado roxo por Violeta + retícula.</p><div class="tagrow"><span class="pill vi">Violeta</span><span class="pill warn">sai o espacial</span></div></div>
+      <div class="sub"><span class="pill vi">Capacitar</span><p class="caps" style="margin-top:10px">Catálise</p><p>Trilhas de desenvolvimento. Símbolo próprio permitido, sempre com o selo eLab.</p><div class="tagrow"><span class="pill vi">Violeta</span></div></div>
+      <div class="sub"><span class="pill vi">Plataforma</span><p class="caps" style="margin-top:10px">eLab Academy</p><p>Formações. Sub-marca descritiva: “eLab” + nome, sem símbolo novo.</p><div class="tagrow"><span class="pill ok">Volt</span></div></div>
+      <div class="sub"><span class="pill vi">Interno</span><p class="caps" style="margin-top:10px">eLabômetro</p><p>Pesquisa de clima. Mesmo sistema tipográfico do deck.</p><div class="tagrow"><span class="pill" style="background:var(--paper);color:var(--ink)">Tinta</span></div></div>
+      <div class="sub"><span class="pill vi">Carreira</span><p class="caps" style="margin-top:10px">eLab Carreiras</p><p>Conteúdo e oportunidades. Descritiva, sem símbolo novo.</p><div class="tagrow"><span class="pill" style="background:var(--paper);color:var(--ink)">Tinta</span></div></div>
+      <div class="sub"><span class="pill vi">Digital</span><p class="caps" style="margin-top:10px">Portal eLab · Prisma · Agilize</p><p>Produtos internos. Mesma regra: nome + cor de acento da paleta.</p><div class="tagrow"><span class="pill ok">Volt</span><span class="pill vi">Violeta</span></div></div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h4>Regra do endosso</h4>
+      <p>Toda peça de programa leva <b>(1)</b> o nome do programa em Bebas ou num logotipo próprio, <b>(2)</b> uma única cor de acento (Volt ou Violeta) sobre Tinta, e <b>(3)</b> o selo do eLab no canto ou a linha “um programa do eLab USP”. Uma cor fora da paleta só entra por campanha temporária aprovada pelo marketing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 10 PLANO ====== -->
+<section id="plano" style="background:#0f0e0e">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10</div>
+      <div>
+        <span class="eyebrow"><svg><use href="#spark"/></svg>“Rebranding” está no roadmap. Comece por aqui.</span>
+        <h2 class="display">Plano de consolidação</h2>
+      </div>
+    </div>
+
+    <div class="plan">
+      <div class="step"><div><h3>Vetorizar o logo e gerar o arquivo-mestre</h3><p>Redesenhar símbolo e wordmark em vetor (SVG, PDF, PNG transparente), nas 4 versões da seção 04. Eliminar o selo #6A1FAC.</p></div><span class="pill bad">Urgente</span></div>
+      <div class="step"><div><h3>Unificar as cores no Canva Brand Kit</h3><p>Cadastrar só #141313, #C6FF34, #8C52FF e #F1F1F1. Substituir #B8FF00 e #000000 nas peças vivas (deck, destaques, templates).</p></div><span class="pill bad">Urgente</span></div>
+      <div class="step"><div><h3>Limpar o Manual do eLaber 2026.2</h3><p>Remover a marca d’água Canva do slide 15 e corrigir a ortografia (tabela abaixo) antes do próximo PS.</p></div><span class="pill warn">Este mês</span></div>
+      <div class="step"><div><h3>Criar 4 templates de post + 1 de carrossel + 1 de story</h3><p>Manchete, Pergunta, Citação e Dado (seção 08), travados no Canva com as fontes oficiais.</p></div><span class="pill warn">Este mês</span></div>
+      <div class="step"><div><h3>Migrar as sub-marcas para o modelo endossado</h3><p>Mete Marcha e Lidere primeiro (maior desvio). Próximas edições já no sistema novo.</p></div><span class="pill vi">Próx. ciclo</span></div>
+      <div class="step"><div><h3>Levar a marca para dentro</h3><p>Onboarding, calendário e rituais de integração com a mesma identidade, mirando o item de menor nota do eLabômetro (integração, 3,29).</p></div><span class="pill vi">Próx. ciclo</span></div>
+      <div class="step"><div><h3>Medir</h3><p>No eLabômetro 2027.1, incluir “Me sinto orgulhoso(a) de usar a marca do eLab” e acompanhar alcance e salvamentos por molde de post.</p></div><span class="pill ok">2027</span></div>
+    </div>
+
+    <div class="card" style="margin-top:28px">
+      <h4>Revisão de texto no Manual do eLaber 2026.2</h4>
+      <table class="typos">
+        <thead><tr><th>Slide</th><th>Hoje</th><th>Correto</th></tr></thead>
+        <tbody>
+          <tr><td>Papéis</td><td>Presidencia</td><td>Presidência</td></tr>
+          <tr><td>Papéis</td><td>Bussiness Partner</td><td>Business Partner</td></tr>
+          <tr><td>Frentes</td><td>na ponto da nossa entrega</td><td>no ponto da nossa entrega</td></tr>
+          <tr><td>Lideranças</td><td>organiza-las</td><td>organizá-las</td></tr>
+          <tr><td>Portfólio</td><td>Nossa Hackaton · um trilha</td><td>Nosso hackathon · uma trilha</td></tr>
+          <tr><td>Realizações</td><td>Primeiras startups mentorada</td><td>Primeiras startups mentoradas</td></tr>
+          <tr><td>Valorizamos</td><td>esclarece e comunique · um boa participação</td><td>esclareça e comunique · uma boa participação</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:flex-end">
+    <div class="lockup" style="font-size:54px">
+      <svg viewBox="0 0 690 690"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#bulb" width="690" height="690" color="#141313"/></svg>
+      <span class="wm">eLab<em class="g">USP</em></span>
+    </div>
+    <p class="small" style="max-width:520px">Brand Book v1.0 · dezembro de 2026. Base: Apresentação institucional (Manual do eLaber 2026.2), eLabômetro 2026.2 e perfil @elab_usp (217 posts, 3.298 seguidores). Cores amostradas dos arquivos originais. Fontes: Heading Now, Bebas Neue e Montserrat.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Copiado!</div>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  navigator.clipboard?.writeText(b.dataset.c);
+  const t=document.getElementById('toast');t.textContent=b.dataset.c+' copiado';t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1400);
+}));
+</script>
+</body>
+</html>

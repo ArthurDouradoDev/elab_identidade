@@ -1,0 +1,7 @@
+{
+  "name": "elab-identidade",
+  "version": "1.0.0",
+  "description": "Identidade visual e verbal do eLab USP para agentes: tokens, logo, tipografia, voz, componentes web, decks e revisão de marca.",
+  "author": { "name": "eLab USP" },
+  "keywords": ["elab", "usp", "brand", "design-system", "identidade"]
+}

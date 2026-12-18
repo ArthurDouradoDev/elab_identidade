@@ -1,0 +1,14 @@
+{
+  "name": "elab-usp",
+  "description": "Marketplace do eLab USP: skills de identidade de marca para os membros da entidade.",
+  "owner": {
+    "name": "eLab USP"
+  },
+  "plugins": [
+    {
+      "name": "elab-identidade",
+      "source": "./",
+      "description": "Skills de marca do eLab USP: aplicar a identidade (elab-marca) e revisar peças contra ela (elab-revisao-marca)."
+    }
+  ]
+}
