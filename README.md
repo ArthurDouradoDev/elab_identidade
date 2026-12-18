@@ -7,6 +7,8 @@ Skills de marca do **eLab USP** para agentes de IA. Com elas, qualquer membro po
 | `elab-marca` | Criar qualquer coisa com a marca: sites, dashboards, decks, posts, textos. Traz regras, tokens, logo e templates. |
 | `elab-revisao-marca` | Conferir se uma peça está na marca e listar o que corrigir. Inclui um verificador automático. |
 
+Guia visual para os membros: [`index.html`](index.html). Ative o GitHub Pages (Settings > Pages > branch `main`, pasta raiz) para publicá-lo em `https://arthurdouradodev.github.io/elab_identidade/`.
+
 ## Instalação
 
 ### Claude Code

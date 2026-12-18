@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia das skills de marca · eLab USP</title>
+<meta name="description" content="Como instalar e usar as skills de marca do eLab USP: peça um site, um deck ou um post ao seu agente e receba com as cores, as fontes, o logo e a voz do eLab.">
+<meta name="theme-color" content="#141313">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="eLab USP">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Guia das skills de marca · eLab USP">
+<link rel="icon" href="skills/elab-marca/assets/logo/elab-selo-volt.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bebas+Neue&family=Montserrat:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --elab-ink:#141313; --elab-volt:#C6FF34; --elab-violet:#8C52FF; --elab-paper:#F1F1F1;
+  --elab-ink-2:#1D1C1C; --elab-ink-3:#2A2929; --elab-ink-deep:#0F0E0E;
+  --elab-line:rgba(241,241,241,.12); --elab-muted:#9A9898;
+  --elab-volt-hover:#D4FF66; --elab-volt-press:#B3EB1F;
+  --elab-violet-ui:#7A3FF0; --elab-violet-hover:#6C2FE6; --elab-violet-press:#5F24D4;
+  --font-display:"Heading Now","Archivo",system-ui,sans-serif;
+  --font-caps:"Bebas Neue","Archivo Narrow",Impact,sans-serif;
+  --font-text:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-code:ui-monospace,monospace;
+  --radius-sm:12px; --radius-md:20px; --radius-lg:28px; --radius-pill:999px;
+  --ease-out:cubic-bezier(.2,.8,.2,1); --dur-fast:150ms; --dur-base:250ms; --dur-slow:500ms;
+  --container:1240px; --nav-h:62px;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;background:var(--elab-ink);color:var(--elab-paper);font-family:var(--font-text);scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;font:400 16px/1.6 var(--font-text)}
+::selection{background:var(--elab-volt);color:var(--elab-ink)}
+:focus-visible{outline:2px solid var(--elab-volt);outline-offset:3px;border-radius:inherit}
+.on-volt :focus-visible{outline-color:var(--elab-ink)}
+img,svg{display:block}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 32px}
+section{position:relative;overflow:hidden;padding:120px 0}
+p{margin:0}
+a{color:var(--elab-volt);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover{color:var(--elab-paper)}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--elab-volt);color:var(--elab-ink);padding:10px 16px;border-radius:var(--radius-pill);font-weight:700}
+.skip:focus{top:12px}
+
+/* ---------- logo ---------- */
+.elab-lockup{display:inline-flex;align-items:center;gap:.28em;font-size:30px;text-decoration:none;color:var(--elab-paper);padding-bottom:.3em;min-height:44px}
+.elab-lockup svg{width:1.05em;height:1.05em}
+.elab-wm{font-family:var(--font-text);font-weight:800;letter-spacing:-.04em;line-height:.8;position:relative}
+.elab-wm em{position:absolute;left:.06em;top:100%;margin-top:.2em;font-style:normal;font-weight:400;font-size:.27em;letter-spacing:.02em;color:var(--elab-volt)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;height:var(--nav-h);background:rgba(20,19,19,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--elab-line)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav__links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav__links a{display:block;padding:7px 12px;border-radius:var(--radius-pill);font:600 13px/1 var(--font-text);color:var(--elab-paper);text-decoration:none;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.nav__links a:hover,.nav__links a[aria-current="true"]{background:var(--elab-ink-3);color:var(--elab-volt)}
+.nav__right{display:flex;align-items:center;gap:8px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:var(--radius-pill);border:1px solid var(--elab-line);background:transparent;color:var(--elab-paper);cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:20px;height:20px}
+.panel{position:fixed;inset:0;z-index:30;background:var(--elab-ink);display:none;flex-direction:column;padding:20px}
+.panel.is-open{display:flex}
+.panel__top{display:flex;justify-content:space-between;align-items:center;height:var(--nav-h);margin-top:-20px}
+.panel ul{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:8px}
+.panel ul a{display:block;font:400 48px/1 var(--font-caps);letter-spacing:.01em;text-transform:uppercase;color:var(--elab-paper);text-decoration:none;padding:6px 0}
+.panel ul a:hover{color:var(--elab-volt)}
+.panel .btn{margin-top:auto;width:100%;justify-content:center}
+
+/* ---------- type ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 clamp(14px,1.4vw,18px)/1.3 var(--font-text);color:var(--elab-volt)}
+.eyebrow svg{width:1.1em;height:1.1em;flex:none}
+.caps-xl{font:400 clamp(56px,8vw,120px)/.88 var(--font-caps);letter-spacing:.01em;text-transform:uppercase;margin:20px 0 0}
+.display-l{font:900 clamp(44px,7vw,104px)/.92 var(--font-display);font-stretch:80%;letter-spacing:-.02em;margin:16px 0 0}
+.h2{font:800 clamp(32px,3.6vw,52px)/1.02 var(--font-display);font-stretch:85%;letter-spacing:-.015em;margin:16px 0 0}
+.h3{font:800 26px/1.05 var(--font-display);font-stretch:85%;letter-spacing:-.01em;margin:0}
+.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:62ch;margin-top:24px}
+.body{max-width:70ch}
+.muted{color:var(--elab-muted)}
+.caption{font-size:13px;line-height:1.45;color:var(--elab-muted)}
+.overline{font:700 13px/1.3 var(--font-text);text-transform:uppercase;letter-spacing:.08em;color:var(--elab-muted)}
+.hl{color:var(--elab-volt)}
+.sec-head{margin-bottom:56px}
+.sec-head .lead{margin-top:20px}
+strong{font-weight:800}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:var(--radius-pill);font:700 15px/1 var(--font-text);letter-spacing:.01em;border:0;cursor:pointer;text-decoration:none;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--elab-volt);color:var(--elab-ink)}
+.btn--primary:hover{background:var(--elab-volt-hover);color:var(--elab-ink)}
+.btn--primary:active{background:var(--elab-volt-press)}
+.btn--secondary{background:transparent;color:var(--elab-paper);border:1.5px solid var(--elab-paper)}
+.btn--secondary:hover{background:var(--elab-paper);color:var(--elab-ink)}
+.btn--sm{height:36px;padding:0 16px;font-size:14px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+
+/* ---------- graphics ---------- */
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+.blob--violet{background:var(--elab-violet);width:62vw;max-width:820px;aspect-ratio:1;right:-24vw;top:-26vw}
+.blob--volt{background:var(--elab-volt);width:24vw;max-width:320px;aspect-ratio:1;right:-7vw;bottom:-9vw}
+.burst{position:absolute;pointer-events:none;color:var(--elab-violet);width:clamp(220px,30vw,420px);right:-60px;bottom:-90px}
+
+/* ---------- hero ---------- */
+.hero{min-height:calc(100svh - var(--nav-h));display:flex;align-items:center;padding:96px 0}
+.hero .wrap{position:relative;z-index:1;width:100%}
+
+/* ---------- cards ---------- */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--elab-ink-2);border:1px solid var(--elab-line);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card--volt{background:var(--elab-volt);color:var(--elab-ink);border:0}
+.card--volt .overline{color:var(--elab-ink)}
+.card__tag{align-self:flex-start;display:inline-flex;align-items:center;height:26px;padding:4px 12px;border-radius:var(--radius-pill);font:700 12px/1 var(--font-text);letter-spacing:.04em}
+.tag--volt{background:var(--elab-volt);color:var(--elab-ink)}
+.tag--violet{background:var(--elab-violet-ui);color:var(--elab-paper)}
+.tag--ink{background:var(--elab-ink);color:var(--elab-volt)}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.list li{display:grid;grid-template-columns:16px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.5}
+.list svg{width:14px;height:14px;margin-top:4px;color:var(--elab-volt)}
+.card--volt .list svg{color:var(--elab-violet)}
+
+/* ---------- code ---------- */
+.code{position:relative;background:var(--elab-ink);border:1px solid var(--elab-line);border-radius:var(--radius-sm);padding:14px 56px 14px 16px;font:400 14px/1.6 var(--font-code);color:var(--elab-paper);white-space:pre-wrap;word-break:break-all;margin:0}
+.card--volt .code{background:var(--elab-ink)}
+.code .c{color:var(--elab-muted)}
+.copy{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:var(--radius-pill);border:0;background:var(--elab-ink-3);color:var(--elab-paper);cursor:pointer;display:grid;place-items:center;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.copy:hover{background:var(--elab-volt);color:var(--elab-ink)}
+.copy svg{width:16px;height:16px}
+.step-n{font:400 56px/.9 var(--font-caps);color:transparent;-webkit-text-stroke:1.5px var(--elab-violet)}
+code.inline{font:600 .92em var(--font-code);background:var(--elab-ink-3);border-radius:6px;padding:1px 6px;color:var(--elab-paper)}
+
+/* ---------- volt section (exemplos) ---------- */
+.sec-volt{background:var(--elab-volt);color:var(--elab-ink)}
+.sec-volt .eyebrow{color:var(--elab-ink)}
+.sec-volt .eyebrow svg{color:var(--elab-violet)}
+.prompts{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.prompt{background:var(--elab-ink);color:var(--elab-paper);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:16px}
+.prompt__q{font:800 clamp(20px,2vw,24px)/1.25 var(--font-display);font-stretch:90%}
+.prompt__q::before{content:"“";color:var(--elab-violet);margin-right:2px}
+.prompt__q::after{content:"”";color:var(--elab-violet);margin-left:2px}
+.prompt__a{font-size:15px;color:var(--elab-muted)}
+.prompt__a strong{color:var(--elab-volt);font-weight:700}
+
+/* ---------- rules ---------- */
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;counter-reset:r}
+.rule{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--elab-line)}
+.rule__n{font:400 56px/.85 var(--font-caps);color:transparent;-webkit-text-stroke:1.5px var(--elab-violet)}
+.rule h3{font:800 20px/1.25 var(--font-text);margin:0 0 6px}
+.rule p{font-size:15px;color:var(--elab-muted)}
+.swatches{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sw{display:inline-flex;align-items:center;gap:8px;height:28px;padding:4px 12px 4px 4px;border-radius:var(--radius-pill);background:var(--elab-ink-2);border:1px solid var(--elab-line);font:600 12px/1 var(--font-text)}
+.sw i{width:20px;height:20px;border-radius:50%;display:block}
+
+/* ---------- violet section (verificador) ---------- */
+.sec-violet{background:var(--elab-violet)}
+.sec-violet .eyebrow{color:var(--elab-ink);font-weight:700;font-size:19px}/* Tinta sobre Violeta: 4,2:1, liberado a partir de 18,66 px bold (3.5) */
+.sec-violet .card{background:var(--elab-ink);border:0}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.check b{flex:none;display:inline-flex;align-items:center;justify-content:center;height:22px;min-width:52px;padding:0 8px;border-radius:var(--radius-pill);font:700 11px/1 var(--font-text);letter-spacing:.04em;margin-top:1px}
+.b-err{background:#EC4899;color:var(--elab-ink)}
+.b-warn{background:#F59E0B;color:var(--elab-ink)}
+
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--elab-line);border-radius:var(--radius-md)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th{font:700 12px/1.3 var(--font-text);text-transform:uppercase;letter-spacing:.08em;color:var(--elab-muted);text-align:left;padding:14px 16px;border-bottom:1px solid var(--elab-line)}
+td{padding:14px 16px;border-bottom:1px solid var(--elab-line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap}
+
+/* ---------- misc ---------- */
+.sec-deep{background:var(--elab-ink-deep)}
+.pending{border-left:6px solid var(--elab-volt);background:var(--elab-ink-2);border-radius:var(--radius-md);padding:24px 28px}
+.pending .list li{font-size:15px}
+footer{background:var(--elab-ink-deep);border-top:1px solid var(--elab-line);padding:56px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+footer p{font-size:14px;color:var(--elab-muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120%);opacity:0;background:var(--elab-volt);color:var(--elab-ink);font:700 14px/1 var(--font-text);padding:14px 20px;border-radius:var(--radius-pill);transition:transform var(--dur-base) var(--ease-out),opacity var(--dur-base) var(--ease-out);z-index:40;pointer-events:none}
+.toast.is-on{transform:translate(-50%,0);opacity:1}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .nav__links,.nav__right .btn{display:none}
+  .menu-btn{display:inline-flex}
+  .grid-3,.checks{grid-template-columns:1fr 1fr}
+  .rules{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .grid-2,.grid-3,.prompts,.checks{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .wrap{padding:0 20px}
+  section{padding:84px 0}
+  .hero{padding:64px 0 84px}
+  .rule{grid-template-columns:52px 1fr}
+  .rule__n{font-size:44px}
+  .card,.prompt{padding:22px}
+  .pending{padding:20px}
+  .ctas .btn{flex:1 1 auto;justify-content:center}
+  .code{font-size:13px}
+  .table-wrap{border:0;overflow:visible}
+  table{min-width:0}
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tr{background:var(--elab-ink-2);border:1px solid var(--elab-line);border-radius:var(--radius-md);padding:16px 18px;margin-bottom:12px}
+  td{border:0;padding:4px 0}
+  td:first-child{font-family:var(--font-code);color:var(--elab-volt);padding-bottom:8px}
+  td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font:700 11px/1.3 var(--font-text);text-transform:uppercase;letter-spacing:.08em;color:var(--elab-muted);margin-bottom:2px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
+  .reveal.is-in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="elab-bulb" viewBox="0 0 690 690">
+      <g fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+        <polygon points="216,127 347,80 478,126 524,265 414,496 276,496 166,265"/>
+        <path d="M216 127 L524 265 M166 265 H524 M216 127 L276 496 M166 265 L414 496"/>
+        <path d="M271 540 H416 M271 576 H416 M271 611 H416"/>
+      </g>
+    </symbol>
+    <symbol id="star" viewBox="0 0 100 100">
+      <path fill="currentColor" d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="elab-lockup" href="#topo" aria-label="eLab USP, início">
+      <svg viewBox="0 0 690 690" aria-hidden="true"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#elab-bulb" width="690" height="690" color="#141313"/></svg>
+      <span class="elab-wm">eLab<em>USP</em></span>
+    </a>
+    <nav aria-label="Seções do guia">
+      <ul class="nav__links">
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#instalar">Instalar</a></li>
+        <li><a href="#exemplos">Exemplos</a></li>
+        <li><a href="#regras">Regras</a></li>
+        <li><a href="#revisar">Revisar</a></li>
+        <li><a href="#atualizar">Atualizar</a></li>
+      </ul>
+    </nav>
+    <div class="nav__right">
+      <a class="btn btn--primary btn--sm" href="#instalar">Instalar agora</a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="panel" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="panel__top">
+    <a class="elab-lockup" href="#topo" aria-label="eLab USP, início">
+      <svg viewBox="0 0 690 690" aria-hidden="true"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#elab-bulb" width="690" height="690" color="#141313"/></svg>
+      <span class="elab-wm">eLab<em>USP</em></span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Fechar menu" style="display:inline-flex"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <ul>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#instalar">Instalar</a></li>
+    <li><a href="#exemplos">Exemplos</a></li>
+    <li><a href="#regras">Regras</a></li>
+    <li><a href="#revisar">Revisar</a></li>
+    <li><a href="#atualizar">Atualizar</a></li>
+  </ul>
+  <a class="btn btn--primary" href="#instalar">Instalar agora</a>
+</div>
+
+<main id="conteudo">
+  <!-- HERO -->
+  <section class="hero" id="topo" aria-labelledby="hero-title">
+    <div class="blob blob--violet" aria-hidden="true"></div>
+    <div class="blob blob--volt" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>Guia das skills de marca</span>
+      <h1 id="hero-title" class="caps-xl">A marca do eLab<br>em qualquer <span class="hl">agente</span></h1>
+      <p class="lead">Peça um site, um deck ou um post ao Claude e receba com as cores, as fontes, o logo e a voz do eLab. Sem abrir o brand book, sem adivinhar o verde.</p>
+      <div class="ctas">
+        <a class="btn btn--primary" href="#instalar">Instalar agora →</a>
+        <a class="btn btn--secondary" href="#exemplos">Ver exemplos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="sec-deep reveal" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>O que vem no pacote?</span>
+        <h2 id="skills-title" class="display-l">Duas skills, um <span class="hl">padrão</span></h2>
+        <p class="lead">Uma skill é um pacote de instruções e arquivos que o agente carrega sozinho quando o pedido combina com ela. Você não precisa chamar pelo nome: falou em eLab, ela entra.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card card--volt">
+          <span class="card__tag tag--ink">elab-marca</span>
+          <h3 class="h3">Para criar</h3>
+          <p>Sites, landing pages, dashboards, decks, posts, e-mails, editais. Tudo que leva a marca do eLab ou de um programa dele.</p>
+          <ul class="list">
+            <li><svg aria-hidden="true"><use href="#star"/></svg><span>As 10 regras que não podem ser quebradas</span></li>
+            <li><svg aria-hidden="true"><use href="#star"/></svg><span>Guia completo dividido por tema: voz, cores, logo, web, decks e sub-marcas</span></li>
+            <li><svg aria-hidden="true"><use href="#star"/></svg><span>Logo em SVG, tokens em CSS, Tailwind e JSON</span></li>
+            <li><svg aria-hidden="true"><use href="#star"/></svg><span>Templates prontos de landing page e deck</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card__tag tag--violet">elab-revisao-marca</span>
+          <h3 class="h3">Para revisar</h3>
+          <p>Confere se algo que já existe está na marca e devolve uma lista do que corrigir, do mais grave ao menos grave.</p>
+          <ul class="list">
+            <li><svg aria-hidden="true"><use href="#star"/></svg><span>Verificador automático para código e texto</span></li>
+            <li><svg aria-hidden="true"><use href="#star"/></svg><span>Roteiro do que conferir olhando a peça</span></li>
+            <li><svg aria-hidden="true"><use href="#star"/></svg><span>Veredito: na marca, ajustes pequenos ou fora da marca</span></li>
+            <li><svg aria-hidden="true"><use href="#star"/></svg><span>Cada achado com a seção do guia e a correção</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALAR -->
+  <section class="reveal" id="instalar" aria-labelledby="inst-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>Como começo?</span>
+        <h2 id="inst-title" class="display-l">Instale em <span class="hl">2 minutos</span></h2>
+        <p class="lead">Escolha onde você usa o agente. A instalação é uma vez só; depois as skills se atualizam com o repositório.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="step-n" aria-hidden="true">01</div>
+          <span class="overline">Claude Code</span>
+          <h3 class="h3">No terminal ou no app</h3>
+          <p class="muted">Rode os dois comandos dentro de uma sessão do Claude Code.</p>
+          <pre class="code" data-copy>/plugin marketplace add ArthurDouradoDev/elab_identidade
+/plugin install elab-identidade@elab-usp</pre>
+        </article>
+        <article class="card">
+          <div class="step-n" aria-hidden="true">02</div>
+          <span class="overline">claude.ai</span>
+          <h3 class="h3">No app ou na web</h3>
+          <p class="muted">Gere os pacotes e envie cada zip em <strong>Configurações &gt; Capabilities &gt; Skills</strong>.</p>
+          <pre class="code" data-copy>git clone https://github.com/ArthurDouradoDev/elab_identidade
+cd elab_identidade
+python scripts/empacotar.py</pre>
+          <p class="caption">Os zips saem em <code class="inline">dist/</code>. Cada um funciona sozinho.</p>
+        </article>
+        <article class="card">
+          <div class="step-n" aria-hidden="true">03</div>
+          <span class="overline">Outros agentes</span>
+          <h3 class="h3">Codex, Gemini, Cursor…</h3>
+          <p class="muted">As skills usam o formato aberto <code class="inline">SKILL.md</code>. Descompacte o zip na pasta de skills do agente. Se ele não tiver skills, aponte o <code class="inline">AGENTS.md</code> do projeto para:</p>
+          <pre class="code" data-copy>skills/elab-marca/SKILL.md</pre>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXEMPLOS -->
+  <section class="sec-volt on-volt reveal" id="exemplos" aria-labelledby="ex-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>E agora, o que eu peço?</span>
+        <h2 id="ex-title" class="display-l">Peça como pediria a um <span style="color:var(--elab-violet)">colega</span></h2>
+        <p class="lead">Não precisa saber hex, fonte nem grid. Diga o que quer e para quem; a skill cuida do resto.</p>
+      </div>
+      <div class="prompts">
+        <article class="prompt">
+          <p class="prompt__q">Cria uma landing page para as inscrições do Mete Marcha 2027.</p>
+          <p class="prompt__a">Sai com hero em Bebas, CTA <strong>Quero participar</strong>, Volt como cor de acento e a linha “Um programa do eLab USP”.</p>
+        </article>
+        <article class="prompt">
+          <p class="prompt__q">Monta um deck de 10 slides de onboarding para os novos eLabers.</p>
+          <p class="prompt__a">Usa o catálogo de 15 layouts, uma ideia por slide, selo em todos os slides internos e <strong>nunca dois Volt seguidos</strong>.</p>
+        </article>
+        <article class="prompt">
+          <p class="prompt__q">Escreve o post de abertura do processo seletivo.</p>
+          <p class="prompt__a">Texto direto, em “você”, com números como prova e <strong>no máximo 2 emojis</strong>. Nada de “sinergia”.</p>
+        </article>
+        <article class="prompt">
+          <p class="prompt__q">Revisa esse componente e vê se está no padrão do eLab.</p>
+          <p class="prompt__a">Chama a <strong>elab-revisao-marca</strong>: roda o verificador, olha contraste e manchetes e lista o que corrigir.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGRAS -->
+  <section class="reveal" id="regras" aria-labelledby="rules-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>O que a skill garante?</span>
+        <h2 id="rules-title" class="display-l">10 regras que <span class="hl">não se quebram</span></h2>
+        <p class="lead">São as primeiras coisas que o agente lê. Vale conhecer para saber quando ele está certo e quando corrigir.</p>
+      </div>
+      <div class="rules">
+        <div class="rule"><div class="rule__n" aria-hidden="true">01</div><div><h3>Fundo é Tinta</h3><p>O padrão é <code class="inline">#141313</code>, nunca preto puro. A interface nasce escura.</p></div></div>
+        <div class="rule"><div class="rule__n" aria-hidden="true">02</div><div><h3>Só 4 cores de marca</h3><p>Tinta, Volt, Violeta e Papel. Tons de interface e estados de sistema têm tokens próprios.</p>
+          <div class="swatches" aria-label="Cores de marca">
+            <span class="sw"><i style="background:#141313;border:1px solid var(--elab-line)"></i>Tinta</span>
+            <span class="sw"><i style="background:#C6FF34"></i>Volt</span>
+            <span class="sw"><i style="background:#8C52FF"></i>Violeta</span>
+            <span class="sw"><i style="background:#F1F1F1"></i>Papel</span>
+          </div></div></div>
+        <div class="rule"><div class="rule__n" aria-hidden="true">03</div><div><h3>Nada de cores legadas</h3><p>O verde antigo, o roxo antigo, laranja e amarelo ficaram para trás.</p></div></div>
+        <div class="rule"><div class="rule__n" aria-hidden="true">04</div><div><h3>Violeta é para título</h3><p>Texto corrido vai em Papel, Volt ou Tinta. Texto pequeno sobre roxo usa o Violeta-UI.</p></div></div>
+        <div class="rule"><div class="rule__n" aria-hidden="true">05</div><div><h3>Três fontes, e só</h3><p>Archivo nos títulos, Bebas Neue nas manchetes de impacto e Montserrat no texto.</p></div></div>
+        <div class="rule"><div class="rule__n" aria-hidden="true">06</div><div><h3>É eLab</h3><p>E minúsculo, L maiúsculo. Membros são eLabers, o perfil é Builder e o evento é hackathon.</p></div></div>
+        <div class="rule"><div class="rule__n" aria-hidden="true">07</div><div><h3>Uma palavra em destaque</h3><p>Cada manchete destaca uma palavra só, em Volt ou Violeta. Nunca duas.</p></div></div>
+        <div class="rule"><div class="rule__n" aria-hidden="true">08</div><div><h3>Chapado, sem efeito</h3><p>Sem sombra, glow, vidro ou gradiente decorativo. Profundidade vem do contraste.</p></div></div>
+        <div class="rule"><div class="rule__n" aria-hidden="true">09</div><div><h3>Fotos em P&amp;B</h3><p>A cor vem do layout, nunca da foto.</p></div></div>
+        <div class="rule"><div class="rule__n" aria-hidden="true">10</div><div><h3>Logo vem pronto</h3><p>O agente usa os SVGs do pacote. Ninguém redesenha a lâmpada.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVISAR -->
+  <section class="sec-violet reveal" id="revisar" aria-labelledby="rev-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>Já tenho algo pronto. Está na marca?</span>
+        <h2 id="rev-title" class="display-l">Descubra em <span class="hl">segundos</span></h2>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="overline">Com o agente</span>
+          <h3 class="h3">Peça uma revisão</h3>
+          <p class="muted">“Revisa essa página e vê se está na marca do eLab.” O agente roda o verificador, abre a peça e devolve um relatório com veredito e correções.</p>
+          <span class="overline" style="margin-top:8px">Sem agente</span>
+          <p class="muted">O verificador roda sozinho, só com Python:</p>
+          <pre class="code" data-copy>python skills/elab-revisao-marca/scripts/check_brand.py caminho/do/projeto</pre>
+        </article>
+        <article class="card">
+          <span class="overline">O que ele pega sozinho</span>
+          <div class="checks" style="grid-template-columns:1fr">
+            <div class="check"><b class="b-err">ERRO</b><span>Cores proibidas: preto puro, verde e roxo legados, laranja</span></div>
+            <div class="check"><b class="b-err">ERRO</b><span>Fontes fora do sistema (Inter, Roboto, Poppins…)</span></div>
+            <div class="check"><b class="b-err">ERRO</b><span>Grafia errada do nome e “hackaton”</span></div><!-- brand-check: ignore -->
+            <div class="check"><b class="b-err">ERRO</b><span>Texto justificado, <code class="inline">&lt;html&gt;</code> sem idioma, imagem sem <code class="inline">alt</code></span></div>
+            <div class="check"><b class="b-warn">AVISO</b><span>Cores fora da paleta, sombras e gradientes</span></div>
+          </div>
+          <p class="caption">ERRO quebra uma regra inegociável. AVISO pede um olhar humano antes de corrigir.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATUALIZAR -->
+  <section class="sec-deep reveal" id="atualizar" aria-labelledby="up-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>A marca mudou. E agora?</span>
+        <h2 id="up-title" class="h2">Onde está cada coisa e como <span class="hl">atualizar</span></h2>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Arquivos do repositório">
+        <table>
+          <thead><tr><th scope="col">Pasta</th><th scope="col">O que tem</th><th scope="col">Quando mexer</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Pasta">references/</td><td data-label="O que tem">O guia dividido por tema. É a fonte da verdade.</td><td data-label="Quando mexer">Qualquer mudança de regra</td></tr>
+            <tr><td data-label="Pasta">assets/tokens/</td><td data-label="O que tem">CSS, Tailwind v3 e v4, JSON e fontes</td><td data-label="Quando mexer">Cor, fonte, raio ou breakpoint novo</td></tr>
+            <tr><td data-label="Pasta">assets/logo/</td><td data-label="O que tem">Selos e símbolo em SVG</td><td data-label="Quando mexer">Quando sair o arquivo-mestre do logo</td></tr>
+            <tr><td data-label="Pasta">assets/templates/</td><td data-label="O que tem">Landing page e deck HTML</td><td data-label="Quando mexer">Layout ou componente novo</td></tr>
+            <tr><td data-label="Pasta">check_brand.py</td><td data-label="O que tem">Paleta e listas do verificador</td><td data-label="Quando mexer">Sempre que cor ou fonte mudar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2" style="margin-top:20px">
+        <div class="pending">
+          <span class="overline">Para atualizar</span>
+          <ul class="list" style="margin-top:14px">
+            <li><svg aria-hidden="true"><use href="#star"/></svg><span>Edite a referência ou o asset e rode o verificador nos assets (0 erros).</span></li>
+            <li><svg aria-hidden="true"><use href="#star"/></svg><span>Suba a versão em <code class="inline">plugin.json</code> e registre no <code class="inline">CHANGELOG.md</code>.</span></li>
+            <li><svg aria-hidden="true"><use href="#star"/></svg><span>Abra um PR. Regra de cor, fonte ou logo precisa do aval da equipe de marca.</span></li>
+          </ul>
+        </div>
+        <div class="pending" style="border-left-color:var(--elab-violet)">
+          <span class="overline">Ainda em aberto</span>
+          <ul class="list" style="margin-top:14px">
+            <li><svg aria-hidden="true" style="color:var(--elab-violet)"><use href="#star"/></svg><span>Selo oficial: Volt com traço Tinta, ou branco sobre preto como no Canva?</span></li>
+            <li><svg aria-hidden="true" style="color:var(--elab-violet)"><use href="#star"/></svg><span>Vetor oficial do wordmark “eLab / USP”.</span></li>
+            <li><svg aria-hidden="true" style="color:var(--elab-violet)"><use href="#star"/></svg><span>Arquivo original do logo para substituir o vetor reconstruído.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="elab-lockup" href="#topo" aria-label="eLab USP, início">
+      <svg viewBox="0 0 690 690" aria-hidden="true"><circle cx="345" cy="345" r="330" fill="#C6FF34"/><use href="#elab-bulb" width="690" height="690" color="#141313"/></svg>
+      <span class="elab-wm">eLab<em>USP</em></span>
+    </a>
+    <p>eLab USP · O laboratório de ideias da USP · <a href="https://github.com/ArthurDouradoDev/elab_identidade">Repositório</a> · <a href="https://instagram.com/elab_usp">@elab_usp</a></p>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // copiar
+  const toast = document.querySelector('.toast');
+  let t;
+  const say = msg => { toast.textContent = msg; toast.classList.add('is-on'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('is-on'), 1800); };
+  document.querySelectorAll('[data-copy]').forEach(pre => {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.setAttribute('aria-label', 'Copiar comando');
+    b.innerHTML = '<svg aria-hidden="true"><use href="#i-copy"/></svg>';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.firstChild.textContent.trim()); say('Copiado!'); }
+      catch { say('Não deu para copiar. Selecione o texto e copie à mão.'); }
+    });
+    pre.appendChild(b);
+  });
+
+  // menu mobile
+  const panel = document.getElementById('menu');
+  const openBtn = document.querySelector('.nav .menu-btn');
+  const closeBtn = panel.querySelector('.menu-btn');
+  const setMenu = open => {
+    panel.classList.toggle('is-open', open);
+    openBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    (open ? closeBtn : openBtn).focus();
+  };
+  openBtn.addEventListener('click', () => setMenu(true));
+  closeBtn.addEventListener('click', () => setMenu(false));
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('is-open')) setMenu(false); });
+
+  // link ativo
+  const links = [...document.querySelectorAll('.nav__links a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+</script>
+</body>
+</html>
