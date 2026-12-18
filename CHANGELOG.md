@@ -4,6 +4,17 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versão se
 MAJOR quando uma regra de marca muda (cor, fonte, logo), MINOR quando entra conteúdo novo
 (layout, componente, template), PATCH para correções de texto.
 
+## [Não lançado]
+
+### Adicionado
+- Guia visual de uso (`index.html`, publicado pelo GitHub Pages).
+- Instalação por prompt: o membro cola um texto no agente, que segue o `INSTALL.md`.
+- `INSTALL.md` com os passos para Claude Code, agentes com pasta de skills, agentes sem
+  skills e agentes sem terminal.
+
+### Mudado
+- Os zips de `dist/` passam a ser versionados, para baixar direto do GitHub.
+
 ## [1.0.0] - 2026-12-18
 
 ### Adicionado

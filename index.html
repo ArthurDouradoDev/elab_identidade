@@ -130,6 +130,22 @@ strong{font-weight:800}
 .step-n{font:400 56px/.9 var(--font-caps);color:transparent;-webkit-text-stroke:1.5px var(--elab-violet)}
 code.inline{font:600 .92em var(--font-code);background:var(--elab-ink-3);border-radius:6px;padding:1px 6px;color:var(--elab-paper)}
 
+/* ---------- install prompt ---------- */
+.prompt-box{background:var(--elab-ink-2);border:1px solid var(--elab-line);border-radius:var(--radius-lg);padding:20px;}
+.prompt-box__head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:4px 4px 16px}
+.code--prompt{padding:20px;font-size:14px;line-height:1.7;word-break:normal;overflow-wrap:anywhere}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;padding:20px 0;border-top:1px solid var(--elab-line)}
+.steps h3{font:800 20px/1.25 var(--font-text);margin:0 0 4px}
+.steps p{font-size:15px;color:var(--elab-muted)}
+.manual{margin-top:40px}
+.manual summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:var(--radius-pill);border:1.5px solid var(--elab-line);font:700 15px/1 var(--font-text);cursor:pointer;list-style:none;transition:border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.manual summary::-webkit-details-marker{display:none}
+.manual summary::after{content:"+";font:400 22px/1 var(--font-text);color:var(--elab-volt)}
+.manual[open] summary::after{content:"−"}
+.manual summary:hover{border-color:var(--elab-volt);color:var(--elab-volt)}
+.manual .grid-3{margin-top:20px}
+
 /* ---------- volt section (exemplos) ---------- */
 .sec-volt{background:var(--elab-volt);color:var(--elab-ink)}
 .sec-volt .eyebrow{color:var(--elab-ink)}
@@ -185,6 +201,7 @@ footer p{font-size:14px;color:var(--elab-muted)}
   .nav__links,.nav__right .btn{display:none}
   .menu-btn{display:inline-flex}
   .grid-3,.checks{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr;gap:0}
   .rules{grid-template-columns:1fr}
 }
 @media (max-width:720px){
@@ -200,6 +217,9 @@ footer p{font-size:14px;color:var(--elab-muted)}
   .pending{padding:20px}
   .ctas .btn{flex:1 1 auto;justify-content:center}
   .code{font-size:13px}
+  .prompt-box{padding:14px}
+  .code--prompt{padding:16px;font-size:13px}
+  .prompt-box__head .btn{width:100%;justify-content:center}
   .table-wrap{border:0;overflow:visible}
   table{min-width:0}
   thead{display:none}
@@ -336,36 +356,60 @@ footer p{font-size:14px;color:var(--elab-muted)}
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>Como começo?</span>
-        <h2 id="inst-title" class="display-l">Instale em <span class="hl">2 minutos</span></h2>
-        <p class="lead">Escolha onde você usa o agente. A instalação é uma vez só; depois as skills se atualizam com o repositório.</p>
+        <h2 id="inst-title" class="display-l">Cole um <span class="hl">prompt</span> e pronto</h2>
+        <p class="lead">Funciona no Claude Code, no claude.ai, no Codex, no Gemini, no Cursor. O agente descobre onde instalar, te mostra os comandos antes de rodar e testa no final.</p>
       </div>
-      <div class="grid-3">
-        <article class="card">
-          <div class="step-n" aria-hidden="true">01</div>
-          <span class="overline">Claude Code</span>
-          <h3 class="h3">No terminal ou no app</h3>
-          <p class="muted">Rode os dois comandos dentro de uma sessão do Claude Code.</p>
-          <pre class="code" data-copy>/plugin marketplace add ArthurDouradoDev/elab_identidade
+
+      <div class="prompt-box">
+        <div class="prompt-box__head">
+          <span class="overline">Copie e cole no seu agente</span>
+          <button class="btn btn--primary btn--sm" type="button" data-copy-target="install-prompt">
+            <svg aria-hidden="true" style="width:16px;height:16px"><use href="#i-copy"/></svg>Copiar prompt
+          </button>
+        </div>
+        <pre class="code code--prompt" id="install-prompt">Quero usar a identidade de marca do eLab USP no que eu fizer com você. Instale as skills do repositório https://github.com/ArthurDouradoDev/elab_identidade seguindo as instruções de https://raw.githubusercontent.com/ArthurDouradoDev/elab_identidade/main/INSTALL.md, na seção que se aplica a você.
+
+- Se você tem terminal: instale de forma permanente e me mostre os comandos antes de rodar.
+- Se não tem (ex.: claude.ai): leia as regras da skill, siga-as nesta conversa e me explique como deixar a instalação fixa.
+
+No final, me diga onde instalou, como atualizar e faça o teste de verificação do INSTALL.md.</pre>
+      </div>
+
+      <ol class="steps">
+        <li><span class="step-n" aria-hidden="true">01</span><div><h3>Copie</h3><p>O botão acima copia o prompt inteiro.</p></div></li>
+        <li><span class="step-n" aria-hidden="true">02</span><div><h3>Cole no agente</h3><p>Numa conversa nova, no agente que você já usa.</p></div></li>
+        <li><span class="step-n" aria-hidden="true">03</span><div><h3>Confirme</h3><p>Aprove os comandos e confira o teste: Volt é <code class="inline">#C6FF34</code>.</p></div></li>
+      </ol>
+
+      <details class="manual">
+        <summary>Prefere fazer na mão?</summary>
+        <div class="grid-3">
+          <article class="card">
+            <span class="overline">Claude Code</span>
+            <h3 class="h3">Plugin</h3>
+            <p class="muted">Rode dentro de uma sessão do Claude Code e reinicie.</p>
+            <pre class="code" data-copy>/plugin marketplace add ArthurDouradoDev/elab_identidade
 /plugin install elab-identidade@elab-usp</pre>
-        </article>
-        <article class="card">
-          <div class="step-n" aria-hidden="true">02</div>
-          <span class="overline">claude.ai</span>
-          <h3 class="h3">No app ou na web</h3>
-          <p class="muted">Gere os pacotes e envie cada zip em <strong>Configurações &gt; Capabilities &gt; Skills</strong>.</p>
-          <pre class="code" data-copy>git clone https://github.com/ArthurDouradoDev/elab_identidade
-cd elab_identidade
-python scripts/empacotar.py</pre>
-          <p class="caption">Os zips saem em <code class="inline">dist/</code>. Cada um funciona sozinho.</p>
-        </article>
-        <article class="card">
-          <div class="step-n" aria-hidden="true">03</div>
-          <span class="overline">Outros agentes</span>
-          <h3 class="h3">Codex, Gemini, Cursor…</h3>
-          <p class="muted">As skills usam o formato aberto <code class="inline">SKILL.md</code>. Descompacte o zip na pasta de skills do agente. Se ele não tiver skills, aponte o <code class="inline">AGENTS.md</code> do projeto para:</p>
-          <pre class="code" data-copy>skills/elab-marca/SKILL.md</pre>
-        </article>
-      </div>
+          </article>
+          <article class="card">
+            <span class="overline">claude.ai</span>
+            <h3 class="h3">Envie os zips</h3>
+            <p class="muted">Baixe os dois e envie cada um em <strong>Configurações &gt; Capabilities &gt; Skills</strong>.</p>
+            <div class="ctas" style="margin-top:4px">
+              <a class="btn btn--secondary btn--sm" href="https://github.com/ArthurDouradoDev/elab_identidade/raw/main/dist/elab-marca.zip">elab-marca.zip</a>
+              <a class="btn btn--secondary btn--sm" href="https://github.com/ArthurDouradoDev/elab_identidade/raw/main/dist/elab-revisao-marca.zip">elab-revisao-marca.zip</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="overline">Outros agentes</span>
+            <h3 class="h3">Codex, Gemini, Cursor…</h3>
+            <p class="muted">Pastas de skills, comandos para Windows e macOS e o que fazer em agentes sem suporte a skills estão no guia de instalação.</p>
+            <div class="ctas" style="margin-top:4px">
+              <a class="btn btn--secondary btn--sm" href="https://github.com/ArthurDouradoDev/elab_identidade/blob/main/INSTALL.md">Abrir INSTALL.md</a>
+            </div>
+          </article>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -530,6 +574,12 @@ python scripts/empacotar.py</pre>
     });
     pre.appendChild(b);
   });
+
+  document.querySelectorAll('[data-copy-target]').forEach(b => b.addEventListener('click', async () => {
+    const el = document.getElementById(b.dataset.copyTarget);
+    try { await navigator.clipboard.writeText(el.textContent.trim()); say('Prompt copiado! Agora cole no seu agente.'); }
+    catch { say('Não deu para copiar. Selecione o texto e copie à mão.'); }
+  }));
 
   // menu mobile
   const panel = document.getElementById('menu');

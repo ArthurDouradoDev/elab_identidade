@@ -7,29 +7,32 @@ Skills de marca do **eLab USP** para agentes de IA. Com elas, qualquer membro po
 | `elab-marca` | Criar qualquer coisa com a marca: sites, dashboards, decks, posts, textos. Traz regras, tokens, logo e templates. |
 | `elab-revisao-marca` | Conferir se uma peça está na marca e listar o que corrigir. Inclui um verificador automático. |
 
-Guia visual para os membros: [`index.html`](index.html). Ative o GitHub Pages (Settings > Pages > branch `main`, pasta raiz) para publicá-lo em `https://arthurdouradodev.github.io/elab_identidade/`.
+Guia visual para os membros: [arthurdouradodev.github.io/elab_identidade](https://arthurdouradodev.github.io/elab_identidade/) (fonte em [`index.html`](index.html)).
 
 ## Instalação
 
-### Claude Code
+### Jeito mais fácil: cole um prompt no seu agente
 
 ```
-/plugin marketplace add ArthurDouradoDev/elab_identidade
-/plugin install elab-identidade@elab-usp
+Quero usar a identidade de marca do eLab USP no que eu fizer com você.
+Instale as skills do repositório https://github.com/ArthurDouradoDev/elab_identidade
+seguindo as instruções de https://raw.githubusercontent.com/ArthurDouradoDev/elab_identidade/main/INSTALL.md,
+na seção que se aplica a você.
+
+- Se você tem terminal: instale de forma permanente e me mostre os comandos antes de rodar.
+- Se não tem (ex.: claude.ai): leia as regras da skill, siga-as nesta conversa
+  e me explique como deixar a instalação fixa.
+
+No final, me diga onde instalou, como atualizar e faça o teste de verificação do INSTALL.md.
 ```
 
-Para testar sem publicar, aponte para a pasta local: `/plugin marketplace add C:/caminho/para/elab-identidade`.
+O agente segue o [`INSTALL.md`](INSTALL.md), que tem os passos de cada caso: Claude Code (plugin), agentes com pasta de skills (Codex, Gemini CLI), agentes sem skills (Cursor, Copilot) e agentes sem terminal (claude.ai). Mudou alguma coisa na instalação? Atualize o `INSTALL.md`; o prompt continua o mesmo.
 
-### claude.ai (app e web)
+### Na mão
 
-1. Gere os pacotes: `python scripts/empacotar.py` (cria `dist/elab-marca.zip` e `dist/elab-revisao-marca.zip`).
-2. Em **Configurações > Capabilities > Skills**, envie cada zip.
-
-Cada zip funciona sozinho: o empacotador copia para dentro dele os arquivos que a skill usa da outra.
-
-### Outros agentes (Codex, Gemini CLI, Cursor…)
-
-As skills seguem o formato aberto `SKILL.md` (pasta com `SKILL.md` + `references/` + `assets/`). Copie a pasta de `dist/` descompactada para a pasta de skills do agente. Se ele não suportar skills, aponte o `AGENTS.md` do projeto para `skills/elab-marca/SKILL.md`.
+- **Claude Code:** `/plugin marketplace add ArthurDouradoDev/elab_identidade` e `/plugin install elab-identidade@elab-usp`. Para testar sem publicar, use o caminho da pasta local no lugar do repositório.
+- **claude.ai:** baixe [`dist/elab-marca.zip`](dist/elab-marca.zip) e [`dist/elab-revisao-marca.zip`](dist/elab-revisao-marca.zip) e envie cada um em **Configurações > Capabilities > Skills**. Cada zip funciona sozinho.
+- **Outros agentes:** veja o [`INSTALL.md`](INSTALL.md).
 
 ## Como usar
 
@@ -52,6 +55,9 @@ python skills/elab-revisao-marca/scripts/check_brand.py caminho/do/projeto
 elab-identidade/
 ├── .claude-plugin/            plugin.json + marketplace.json (Claude Code)
 ├── brandbook/                 Brand Book v1.0 em HTML (para pessoas)
+├── INSTALL.md                 instruções de instalação que o agente segue
+├── index.html                 guia visual (GitHub Pages)
+├── dist/                      zips prontos para o claude.ai
 ├── scripts/empacotar.py       gera os zips de dist/
 └── skills/
     ├── elab-marca/
@@ -71,7 +77,7 @@ elab-identidade/
 1. Edite o arquivo certo em `skills/elab-marca/references/` (ou o asset). As referências são a fonte da verdade; o brand book em HTML é a versão para pessoas e precisa ser atualizado junto quando a regra mudar.
 2. Se mudar uma cor ou fonte, atualize **todos** os arquivos de `assets/tokens/`, os templates e a paleta do `check_brand.py` (`PALETTE`, `FORBIDDEN`, `FONT_OK`).
 3. Rode `python skills/elab-revisao-marca/scripts/check_brand.py skills/elab-marca/assets` (tem que dar 0 erros).
-4. Suba a versão em `.claude-plugin/plugin.json` e registre no `CHANGELOG.md`.
+4. Regere os zips com `python scripts/empacotar.py` (eles ficam versionados em `dist/` para quem instala pelo claude.ai), suba a versão em `.claude-plugin/plugin.json` e registre no `CHANGELOG.md`.
 5. Abra um PR. Mudanças de regra (cor, fonte, logo) precisam de aprovação da equipe de marca.
 
 Arquivos que citam de propósito algo proibido (documentação das regras, diagnósticos) levam o comentário `brand-check: ignore-file`, ou `brand-check: ignore` na linha.
