@@ -6,11 +6,25 @@ MAJOR quando uma regra de marca muda (cor, fonte, logo), MINOR quando entra cont
 
 ## [Não lançado]
 
+## [1.1.0] - 2026-12-20
+
 ### Adicionado
+- Lockups do logo (selo + "eLab / USP" com o texto em curvas) em três versões: preto com fundo
+  branco (`elab-logo-tinta-sobre-papel.svg`), branco com fundo preto
+  (`elab-logo-papel-sobre-tinta.svg`) e preto com fundo Volt (`elab-logo-tinta-sobre-volt.svg`),
+  com PNGs de 3000 px em `assets/logo/png/`.
+- `scripts/gerar_logos.py`, que regera os lockups a partir da Montserrat variável.
+- Variação monocromática sobre Tinta (círculo Papel, traço Tinta) na tabela 5.3.
 - Guia visual de uso (`index.html`, publicado pelo GitHub Pages).
 - Instalação por prompt: o membro cola um texto no agente, que segue o `INSTALL.md`.
 - `INSTALL.md` com os passos para Claude Code, agentes com pasta de skills, agentes sem
   skills e agentes sem terminal.
+
+### Resolvido
+- Selo oficial: círculo Volt com traço Tinta.
+- Wordmark "eLab / USP" vetorizado (Montserrat 800/400 convertida em curvas, mesma composição do lockup web).
+- Logo em alta: os lockups são vetoriais e têm exportação em PNG de alta resolução. A lâmpada continua
+  sendo a reconstrução do PNG do Canva; o arquivo do designer, se aparecer, só refina a geometria.
 
 ### Mudado
 - Os zips de `dist/` passam a ser versionados, para baixar direto do GitHub.

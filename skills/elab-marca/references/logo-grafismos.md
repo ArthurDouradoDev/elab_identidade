@@ -7,7 +7,7 @@
 ### 5.1 Anatomia
 - **Símbolo:** lâmpada lapidada (polígono facetado + 3 linhas de base) dentro de um círculo.
 - **Wordmark:** `eLab` em sans geométrica pesada (use Montserrat 800, letter-spacing -0.04em), com `USP` abaixo em Montserrat 400 a 27% do tamanho do wordmark.
-- **Cor oficial do selo:** círculo **Volt** com traço **Tinta**. O roxo `#6A1FAC` está aposentado.
+- **Cor oficial do selo:** círculo **Volt** com traço **Tinta** (decidido em dez/2026; o branco sobre preto das peças antigas do Canva vira só a variação monocromática da tabela 5.3). O roxo `#6A1FAC` está aposentado.
 
 ### 5.2 SVG do símbolo (copie exatamente)
 ```html
@@ -70,6 +70,16 @@ Lockup (símbolo + wordmark):
 ```
 > Geometria medida sobre o PNG oficial do Canva (dez/2026, 96% de sobreposição). Arquivos prontos em `assets/logo/`: `elab-simbolo.svg` (traço em `currentColor`), `elab-selo-volt.svg`, `elab-selo-tinta.svg` e `elab-selo-papel.svg`. Use esses arquivos em vez de redesenhar.
 
+**Lockups prontos (wordmark em curvas).** Para peças fora da web (Canva, slides, impressão, e-mail), use os arquivos abaixo em vez de digitar o wordmark. O texto está convertido em curvas (Montserrat 800/400), então não depende de fonte instalada. Cada arquivo já tem fundo e a área de proteção como margem.
+
+| Arquivo | Versão | Quando usar |
+|---|---|---|
+| `elab-logo-tinta-sobre-papel.svg` | Preto com fundo branco (Papel) | Documentos, impressão, fundos claros |
+| `elab-logo-papel-sobre-tinta.svg` | Branco com fundo preto (Tinta) | Monocromático sobre escuro, quando o Volt não cabe |
+| `elab-logo-tinta-sobre-volt.svg` | Preto com fundo Volt | Capas, peças de impacto, avatar |
+
+PNGs de 3000 px de largura dos mesmos arquivos ficam em `assets/logo/png/`. Para regerar (outro tamanho, ajuste de geometria), use `scripts/gerar_logos.py` na raiz do repositório.
+
 ### 5.3 Variações permitidas
 | Fundo | Círculo | Traço | Wordmark | “USP” |
 |---|---|---|---|---|
@@ -77,6 +87,7 @@ Lockup (símbolo + wordmark):
 | Volt | Tinta | Volt | Tinta | Tinta |
 | Violeta | Volt | Tinta | Papel | Papel |
 | Papel | Tinta | Papel | Tinta | Tinta |
+| Tinta (monocromático) | Papel | Tinta | Papel | Papel |
 
 ### 5.4 Regras
 - **Área de proteção:** metade do diâmetro do círculo em todos os lados.

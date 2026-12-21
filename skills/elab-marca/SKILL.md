@@ -38,6 +38,7 @@ As referências mantêm a numeração de seções do guia completo. Quando um te
 
 - `assets/logo/elab-selo-volt.svg`: selo padrão (círculo Volt, traço Tinta). Use sobre Tinta ou Violeta.
 - `assets/logo/elab-selo-tinta.svg`: sobre fundo Volt. `elab-selo-papel.svg`: monocromático, sobre Papel.
+- `assets/logo/elab-logo-tinta-sobre-papel.svg`, `elab-logo-papel-sobre-tinta.svg` e `elab-logo-tinta-sobre-volt.svg`: lockup completo (selo + "eLab / USP" em curvas) com fundo e área de proteção, para Canva, slides e impressão. PNGs de 3000 px em `assets/logo/png/`.
 - `assets/logo/elab-simbolo.svg`: só a lâmpada, em `currentColor` (para herdar a cor do contexto).
 - `assets/tokens/`: `elab-tokens.css`, `tailwind-v4.css`, `tailwind.config.js`, `elab-tokens.json` (W3C DTCG) e `fonts.html`. O `README.md` da pasta tem exemplos de classes Tailwind.
 - `assets/templates/landing.html`: landing institucional completa (header, hero, KPIs, seção Volt, programas, CTA, footer).
@@ -59,8 +60,7 @@ Para inline em HTML/React, o símbolo em `viewBox 0 0 690 690` e o componente `E
 
 ## Decisões em aberto
 
-- **Selo oficial:** o guia define círculo Volt com traço Tinta; as peças atuais no Canva usam lâmpada branca em círculo preto. Até a decisão da equipe de marca, use o selo Volt e mencione a pendência se o pedido envolver o logo.
-- **Wordmark:** ainda não há vetor oficial do "eLab / USP". Use o lockup em Montserrat 800 da seção 5.2.
+- **Arquivo-mestre do designer:** a lâmpada foi reconstruída a partir do PNG do Canva (96% de sobreposição). Se aparecer o arquivo original, ele substitui a geometria dos SVGs.
 - **Heading Now:** é a fonte oficial de display, mas não está no Google Fonts. Use Archivo na web; no Canva, use a Heading Now nativa.
 
 <!-- brand-check: ignore-file (este arquivo documenta as regras e cita de propósito o que é proibido) -->

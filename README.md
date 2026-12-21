@@ -59,12 +59,13 @@ elab-identidade/
 ├── index.html                 guia visual (GitHub Pages)
 ├── dist/                      zips prontos para o claude.ai
 ├── scripts/empacotar.py       gera os zips de dist/
+├── scripts/gerar_logos.py     gera os lockups do logo (SVG em curvas + PNG)
 └── skills/
     ├── elab-marca/
     │   ├── SKILL.md           regras inegociáveis + mapa de onde está cada coisa
     │   ├── references/        guia dividido por tema (voz, cores, logo, web, decks, sub-marcas, checklist)
     │   └── assets/
-    │       ├── logo/          SVGs do selo e do símbolo + PNGs de origem do Canva
+    │       ├── logo/          selo, símbolo e lockups (SVG + PNG 3000 px) + PNGs de origem do Canva
     │       ├── tokens/        CSS, Tailwind v3/v4, JSON (W3C DTCG), fontes
     │       └── templates/     landing.html e deck.html
     └── elab-revisao-marca/
@@ -80,11 +81,11 @@ elab-identidade/
 4. Regere os zips com `python scripts/empacotar.py` (eles ficam versionados em `dist/` para quem instala pelo claude.ai), suba a versão em `.claude-plugin/plugin.json` e registre no `CHANGELOG.md`.
 5. Abra um PR. Mudanças de regra (cor, fonte, logo) precisam de aprovação da equipe de marca.
 
+Logo: o selo oficial é o Volt com traço Tinta. Os lockups completos (`elab-logo-*.svg` e `png/`) saem de `python scripts/gerar_logos.py <Montserrat variável> --png 3000`; regere-os se mudar a geometria da lâmpada ou do wordmark.
+
 Arquivos que citam de propósito algo proibido (documentação das regras, diagnósticos) levam o comentário `brand-check: ignore-file`, ou `brand-check: ignore` na linha.
 
 ## Pendências
 
-- **Selo oficial:** decidir entre Volt com traço Tinta (guia) e branco sobre círculo preto (peças atuais do Canva).
-- **Wordmark:** vetorizar o "eLab / USP". Hoje ele é aproximado com Montserrat 800.
-- **Logo em alta:** o vetor atual foi reconstruído a partir de um PNG de 320 px do Canva (96% de sobreposição). Se existir o arquivo original do designer, ele deve substituir os SVGs de `assets/logo/`.
+- **Arquivo-mestre do designer (opcional):** a lâmpada dos SVGs foi reconstruída a partir de um PNG de 320 px do Canva (96% de sobreposição). Se aparecer o original, troque a geometria em `assets/logo/` e rode `scripts/gerar_logos.py` de novo.
 - **Brand book:** o HTML ainda cita cores legadas na parte de diagnóstico. Isso é intencional, mas o verificador acusa essas linhas se for rodado sobre ele.
